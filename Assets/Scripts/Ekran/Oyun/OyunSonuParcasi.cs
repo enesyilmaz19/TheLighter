@@ -44,7 +44,7 @@ namespace TheLighter.Istemci
             Kok.Add(Yazi(Metin.Al("son.baslik"), "logo"));
             Kok.Add(Yazi(Metin.Al("son.tur", g.Tur), "aciklama", "orta"));
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
 
             // Köstebek: önce köstebek açılışı (kim, kim kazandı, neden).

@@ -2406,11 +2406,6 @@
     -unity-font-style: normal;
 }
 
-/* Dikey kaydırmalarda yatay çubuk çıkmasın (birkaç piksellik taşma çubuk gösteriyordu). */
-.kaydirma .unity-scroll-view__horizontal-scroller {
-    display: none;
-}
-
 /* Paylaşım kartı: oyunun arka planıyla, ekran görüntüsünde de parti havası. */
 .paylasim-karti {
     background-image: resource("TheLighter/Gorsel/arka");

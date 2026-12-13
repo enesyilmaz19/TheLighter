@@ -98,7 +98,7 @@ namespace TheLighter.Istemci
                 telefonSutunu = new OyuncuSutunu(online.Istemci, islemler.Ac);
                 oyuncuPerdesi = Kutu("menu-perde", "gizli");
                 var oyuncuKutu = Kutu("menu-kutu");
-                var oyuncuKaydirma = new ScrollView(ScrollViewMode.Vertical);
+                var oyuncuKaydirma = Kaydirma();
                 oyuncuKaydirma.AddToClassList("kaydirma");
                 oyuncuKaydirma.Add(telefonSutunu.Kok);
                 oyuncuKutu.Add(oyuncuKaydirma);
@@ -350,7 +350,7 @@ namespace TheLighter.Istemci
             var g = akis.Ekran.Gorunum;
             rolPerdesi.Clear();
             var kutu = Kutu("menu-kutu");
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             if (g != null && g.Rolun != Rol.Yok) kaydirma.Add(Gece.RolKarti(akis, g));
             if (g != null) kaydirma.Add(Gece.TumBulgular(akis, g));
@@ -449,7 +449,7 @@ namespace TheLighter.Istemci
         {
             var m = Kutu("menu-perde", "gizli");
             var kutu = Kutu("menu-kutu");
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             if (!akis.Online)
             {

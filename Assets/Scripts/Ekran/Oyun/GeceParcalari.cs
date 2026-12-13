@@ -360,7 +360,7 @@ namespace TheLighter.Istemci
         {
             var kutu = Kutu("menu-kutu");
             kutu.Add(Yazi(Metin.Al("gece.suikast_rol", akis.Isim(hedef)), "baslik"));
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             var izgara = Kutu("secenekler");
             foreach (var r in Oyun.GeceRolleri)
@@ -459,7 +459,7 @@ namespace TheLighter.Istemci
             string talimat = katil ? "gece.talimat_katil" : Talimatli.Contains(r) ? "gece.talimat." + r : "gece.talimat_yok";
             Kok.Add(Yazi(Metin.Al(talimat), "perde-buyuk"));
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             var cipKutusu = Kutu("cipler");
             foreach (var id in g.Secilebilir)

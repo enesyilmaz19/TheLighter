@@ -46,7 +46,7 @@ namespace TheLighter.Istemci
             }
             Kok.Add(ust);
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             Kok.Add(kaydirma);
 

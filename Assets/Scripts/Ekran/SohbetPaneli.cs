@@ -85,7 +85,7 @@ namespace TheLighter.Istemci
             dmSecici = Kutu("cipler", "gizli");
             kutuKap.Add(dmSecici);
 
-            liste = new ScrollView(ScrollViewMode.Vertical);
+            liste = Kaydirma();
             liste.AddToClassList("kaydirma");
             liste.AddToClassList("sohbet-liste");
             kutuKap.Add(liste);

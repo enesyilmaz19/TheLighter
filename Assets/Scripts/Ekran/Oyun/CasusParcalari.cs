@@ -194,7 +194,7 @@ namespace TheLighter.Istemci
             var kutu = Kutu("menu-kutu");
             kutu.Add(Yazi(Casus.ListeBasligi(G), "baslik"));
             if (akis.Online) kutu.Add(Yazi(Metin.Al("casus.isaret_ipucu"), "ipucu"));
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             // Elden elede telefon herkesin: işaret, koyanın düşüncesini ele verir; sadece online'da.
             kaydirma.Add(Casus.Izgara(G.CasusListesi, null, akis.Online ? isaretler : null));
@@ -259,7 +259,7 @@ namespace TheLighter.Istemci
             var kutu = Kutu("menu-kutu");
             kutu.Add(Yazi(Metin.Al(akis.Ayarlar.Casus == CasusTuru.Kelime ? "casus.hangisi_kelime" : "casus.hangisi"), "baslik"));
             kutu.Add(Yazi(Casus.ListeBasligi(G), "ipucu"));
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             kaydirma.Add(Casus.Izgara(G.CasusListesi, t => Casus.Onayla(Perde, G, t, () => Tahmin(kim, t), () => Liste(kim)), null));
             kutu.Add(kaydirma);
@@ -306,7 +306,7 @@ namespace TheLighter.Istemci
             Kok.Add(Yazi(Metin.Al(kelime ? "casus.son_sans_kelime" : "casus.son_sans", isim), "aciklama", "orta"));
             Kok.Add(Yazi(Casus.ListeBasligi(g), "alt-baslik"));
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             perde = Kutu("menu-perde", "gizli");
             if (benim)

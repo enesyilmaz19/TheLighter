@@ -29,7 +29,7 @@ namespace TheLighter.Istemci
             ust.Add(IkonluButon("ayar", Metin.Al("menu.ayarlar"), ayarlar.Ac, "buton-kucuk"));
             Kok.Add(ust);
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             kaydirma.Add(Logo("logo-kap-kucuk"));
             kaydirma.Add(Yazi(Metin.Al("sartlar.baslik"), "baslik", "orta"));

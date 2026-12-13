@@ -38,7 +38,7 @@ namespace TheLighter.Istemci
 
             nasil = Kutu("menu-perde", "gizli");
             var kutu = Kutu("menu-kutu");
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             kaydirma.Add(Yazi(Metin.Al("nasil.baslik"), "baslik"));
             kaydirma.Add(Yazi(Metin.Al("nasil.metin"), "aciklama"));

@@ -107,6 +107,17 @@ namespace TheLighter.Istemci
             return b;
         }
 
+        /// <summary>
+        /// Dikey kaydırma alanı. Yatay çubuk hiç çıkmaz: içerik birkaç piksel taşınca bile çubuk görünüyordu
+        /// (ScrollView çubuğun görünürlüğünü kendisi yazdığı için USS'le gizlenemiyor).
+        /// </summary>
+        public static ScrollView Kaydirma()
+        {
+            var k = new ScrollView(ScrollViewMode.Vertical);
+            k.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
+            return k;
+        }
+
         /// <summary>Kalan boşluğu dolduran öğe.</summary>
         public static VisualElement Esnek() => Kutu("esnek");
 

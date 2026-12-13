@@ -103,7 +103,7 @@ namespace TheLighter.Istemci
             ust.Add(Esnek());
             Kok.Add(ust);
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             Kok.Add(kaydirma);
 
@@ -476,7 +476,7 @@ namespace TheLighter.Istemci
             var kutu = Kutu("menu-kutu");
             kutu.Add(Yazi(Metin.Al("hafiza.efsaneler_baslik"), "baslik"));
             kutu.Add(Yazi(Metin.Al("hafiza.efsaneler_ipucu"), "ipucu"));
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             var efsaneler = eslesen.Kayit.Efsaneler;
             for (int i = efsaneler.Count - 1; i >= 0; i--)

@@ -40,7 +40,7 @@ namespace TheLighter.Istemci
                 ust.Add(Buton(Metin.Al("online.sunucu"), () => sunucuKutusu.ToggleInClassList("gizli"), "buton-kucuk"));
             Kok.Add(ust);
 
-            var kaydirma = new ScrollView(ScrollViewMode.Vertical);
+            var kaydirma = Kaydirma();
             kaydirma.AddToClassList("kaydirma");
             Kok.Add(kaydirma);
 

@@ -22,7 +22,7 @@ namespace TheLighter.Istemci
             Kok = Kutu("parca", "sonuc");
 
             // Bir turda 3-4 ceza çekilebilir: orta kısım kayar, "Tamam" butonu ve alt satır hep ekranda kalır.
-            var orta = new ScrollView(ScrollViewMode.Vertical);
+            var orta = Kaydirma();
             orta.AddToClassList("kaydirma");
             Kok.Add(orta);
 

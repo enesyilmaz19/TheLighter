@@ -148,12 +148,18 @@ namespace TheLighter.Istemci
             return v;
         }
 
-        /// <summary>Solunda ikon olan düğme (ana menü, büyük eylemler). Yazı yine ortada.</summary>
+        /// <summary>
+        /// İkonlu düğme: ikon ve yazı yan yana, ortada. Yazı düğmenin kendi metni değil ayrı bir etiket:
+        /// çocuğu olan düğme kendi metnini ölçmez, yan yana dizilince (üst çubuk) sıfır genişliğe ezilirdi.
+        /// </summary>
         public static Button IkonluButon(string ikon, string metin, Action tik, params string[] siniflar)
         {
-            var b = Buton(metin, tik, siniflar);
+            var b = Buton("", tik, siniflar);
             b.AddToClassList("ikonlu");
             b.Add(Ikon(ikon, "buton-ikon"));
+            var yazi = Yazi(metin, "buton-yazi");
+            yazi.pickingMode = PickingMode.Ignore;
+            b.Add(yazi);
             return b;
         }
 

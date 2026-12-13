@@ -178,7 +178,7 @@ namespace TheLighter.Istemci
 
         static VisualElement Sayac(string ikon, int deger, string sinif)
         {
-            var hap = Kutu("sayac", sinif);
+            var hap = Kutu("sayac-hap", sinif);
             hap.EnableInClassList("sayac-sifir", deger == 0);
             hap.Add(Ikon(ikon, "sayac-ikon"));
             hap.Add(Yazi(deger.ToString(), "sayac-deger"));

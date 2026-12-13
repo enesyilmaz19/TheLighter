@@ -276,34 +276,48 @@
     -unity-text-outline-color: rgba(90, 10, 15, 0.9);
 }
 
-/* Solunda ikon olan düğme: ikon sola yaslı, yazı ortada kalır. */
+/* İkonlu düğme: ikon ve yazı yan yana, ortada (Arayuz.IkonluButon; yazı ayrı bir etiket). */
 .unity-button.ikonlu {
-    padding-left: 120px;
-    padding-right: 72px;
-}
-
-.unity-button.buton-kucuk.ikonlu {
-    padding-left: 88px;
-    padding-right: 32px;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
 .buton-ikon {
-    position: absolute;
-    left: 40px;
-    top: 0;
-    bottom: 0;
     width: 64px;
+    height: 64px;
+    margin-right: 18px;
     -unity-background-image-tint-color: rgb(255, 255, 255);
 }
 
 .buton-buyuk > .buton-ikon {
     width: 76px;
-    left: 48px;
+    height: 76px;
+    margin-right: 22px;
 }
 
 .buton-kucuk > .buton-ikon {
     width: 44px;
-    left: 30px;
+    height: 44px;
+    margin-right: 10px;
+}
+
+/* Düğmenin yazısı: düğmenin metni gibi görünsün (kenar ve gölge düğmeden miras). */
+.kok .unity-button.buton > .buton-yazi {
+    font-size: 50px;
+    color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 1;
+    -unity-text-align: middle-center;
+}
+
+.kok .unity-button.buton-buyuk > .buton-yazi {
+    font-size: 60px;
+}
+
+.kok .unity-button.buton-kucuk > .buton-yazi {
+    font-size: 36px;
 }
 
 /* Ana düğme nefes alır (Arayuz.Nefes): yavaşça büyüyüp küçülür, basınca yine hızla göçer. */
@@ -1802,20 +1816,20 @@
 
 .perde-hale {
     position: absolute;
-    left: -110px;
-    right: -110px;
-    top: -110px;
-    bottom: -110px;
+    left: -130px;
+    right: -130px;
+    top: -130px;
+    bottom: -130px;
     background-image: resource("TheLighter/Gorsel/isik-beyaz");
     -unity-background-scale-mode: stretch-to-fill;
-    opacity: 0.35;
+    opacity: 0.6;
     transition-property: opacity, scale;
     transition-duration: 0.9s, 0.9s;
     transition-timing-function: ease-in-out-sine, ease-in-out-sine;
 }
 
 .perde-hale.nabiz {
-    opacity: 0.6;
+    opacity: 0.95;
     scale: 1.15 1.15;
 }
 
@@ -1885,6 +1899,7 @@
     height: 150px;
     flex-direction: row;
     align-items: center;
+    margin-top: 80px;
     margin-bottom: 32px;
 }
 
@@ -1893,12 +1908,13 @@
     height: 120px;
 }
 
+/* Alev C'nin avatarının tepesine konar (avatarı örtmesin). */
 .ucan-alev {
     position: absolute;
-    left: 480px;
-    top: 0;
-    width: 120px;
-    height: 120px;
+    left: 490px;
+    top: -76px;
+    width: 100px;
+    height: 100px;
     background-image: resource("TheLighter/Gorsel/alev");
     -unity-background-scale-mode: scale-to-fit;
     transition-property: left, rotate, scale, translate;
@@ -1977,14 +1993,18 @@
     flex-grow: 1;
     flex-basis: 0;
     margin: 12px 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.kok .unity-button.menu-alt-dugme > .buton-yazi {
     font-size: 42px;
-    padding-left: 96px;
-    padding-right: 28px;
 }
 
 .menu-alt-dugme > .buton-ikon {
-    left: 30px;
     width: 52px;
+    height: 52px;
+    margin-right: 12px;
 }
 
 /* Çıkış: en sade, ekranın dibinde. */
@@ -1999,7 +2019,14 @@
 }
 
 .buton-sade > .buton-ikon {
+    width: 48px;
+    height: 48px;
     -unity-background-image-tint-color: var(--yazi-soluk);
+}
+
+.kok .unity-button.buton-sade > .buton-yazi {
+    font-size: 38px;
+    color: var(--yazi-soluk);
 }
 
 /* ---------- Kartlar: ortak dudak ---------- */
@@ -2143,7 +2170,7 @@
     margin: 0;
 }
 
-.sayac {
+.sayac-hap {
     flex-direction: row;
     align-items: center;
     border-radius: 40px;
@@ -2228,14 +2255,14 @@
 }
 
 .el-avatar {
-    width: 132px;
-    height: 132px;
+    width: 140px;
+    height: 140px;
 }
 
 .el-hamle {
-    width: 170px;
-    height: 170px;
-    margin-top: -24px;
+    width: 210px;
+    height: 210px;
+    margin-top: -36px;
 }
 
 .el-sayi {
@@ -2371,11 +2398,23 @@
 .kok .sayac-deger,
 .kok .el-vs-yazi,
 .kok .el-sayi-yazi,
+.kok .buton-yazi,
 .kok .can-sayi,
 .kok .kod-kutusu .unity-text-element,
 .kok .unity-button.buton {
     -unity-font-definition: resource("TheLighter/Yazi/Baloo2-ExtraBold");
     -unity-font-style: normal;
+}
+
+/* Dikey kaydırmalarda yatay çubuk çıkmasın (birkaç piksellik taşma çubuk gösteriyordu). */
+.kaydirma .unity-scroll-view__horizontal-scroller {
+    display: none;
+}
+
+/* Paylaşım kartı: oyunun arka planıyla, ekran görüntüsünde de parti havası. */
+.paylasim-karti {
+    background-image: resource("TheLighter/Gorsel/arka");
+    -unity-background-scale-mode: scale-and-crop;
 }
 
 /* Sohbette avatar küçük: satırlar sık. */

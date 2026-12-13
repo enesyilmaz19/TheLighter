@@ -141,6 +141,20 @@
     font-size: 32px;
 }
 
+/* ---------- Ortak: resim, ikon ----------
+   Taban kurallar: boyut ve renk sonradan gelen sınıflarla (buton-ikon, unvan-ikon...) değişir, o yüzden en başta. */
+
+.resim {
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.ikon {
+    width: 56px;
+    height: 56px;
+    -unity-background-image-tint-color: var(--yazi);
+}
+
 /* ---------- Butonlar ----------
    Tombul, kabarık düğmeler (Supercell / Duolingo tarzı): degrade yüz, altta koyu "dudak", beyaz kalın yazı
    kenarlıklı. Basınca içeri göçer. Varsayılan mor; birincil alev; ikincil yarı saydam cam. */
@@ -1895,19 +1909,6 @@
    Parti görünümü: logo, ikonlar, sayaç kartları, karşılaşma kartı, canlar, konfeti.
    Kartların hepsi aynı dili konuşur: yuvarlak köşe, üstte ince açık kenar, altta koyu dudak.
    ===================================================================== */
-
-/* ---------- Ortak: resim, ikon ---------- */
-
-.resim {
-    -unity-background-scale-mode: scale-to-fit;
-    flex-shrink: 0;
-}
-
-.ikon {
-    width: 56px;
-    height: 56px;
-    -unity-background-image-tint-color: var(--yazi);
-}
 
 /* ---------- Logo ---------- */
 

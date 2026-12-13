@@ -1,17 +1,26 @@
-/* TheLighter: bütün ekranların görünüşü. Ölçüler 1080x1920 dikey referansa göre (Uygulama.cs). */
+/* TheLighter: bütün ekranların görünüşü. Ölçüler 1080x1920 dikey referansa göre (Uygulama.cs).
+   Parti oyunu görünümü: koyu mor gece, sıcak alev rengi, tombul "basılır" düğmeler, kartlar, oyuncu avatarları.
+   Font: Baloo 2 (SIL OFL, Resources/TheLighter/Yazi). Görseller: Assets/UI/Kaynak~/uret.py. */
 
 :root {
-    --arka: #15121A;
-    --yuzey: #221D29;
-    --yuzey-2: #2E2737;
-    --cizgi: #433A4F;
-    --yazi: #F4EEE6;
-    --yazi-soluk: #A79FB0;
-    --yazi-koyu: #1A1208;
-    --alev: #FF8A1F;
-    --alev-acik: #FFA24D;
-    --alev-koyu: #3A2A1A;
+    --arka: #170B33;
+    --yuzey: #2B1B52;
+    --yuzey-2: #3A2770;
+    --cizgi: #5A4699;
+    --yazi: #FFF8EE;
+    --yazi-soluk: #B9AEDB;
+    --yazi-koyu: #2A1203;
+    --alev: #FF9F1C;
+    --alev-acik: #FFD54A;
+    --alev-koyu: #4A2410;
     --kirmizi: #FF5A5F;
+    --mor: #7B5CFF;
+    --mor-koyu: #3A1F9A;
+    --altin: #FFD54A;
+    --yesil: #2FD07A;
+    /* Kartların ve düğmelerin altındaki koyu "dudak": kabarık, basılabilir görünsün. */
+    --dudak: rgba(8, 3, 22, 0.6);
+    --kart-ust: rgba(255, 255, 255, 0.12);
 }
 
 /* ---------- Temel ---------- */
@@ -51,34 +60,43 @@
     flex-shrink: 1;
 }
 
+/* Yazı: Baloo 2. Temanın kendi fontunu her yazı öğesinde geçersiz kılar (TextField'ın içi dahil). */
+.kok,
+.kok .unity-text-element {
+    -unity-font-definition: resource("TheLighter/Yazi/Baloo2-SemiBold");
+}
+
 .kok .unity-label {
     color: var(--yazi);
-    font-size: 40px;
+    font-size: 44px;
     white-space: normal;
     padding: 0;
     margin: 6px 0;
 }
 
 .kok .baslik {
-    font-size: 64px;
+    font-size: 72px;
     -unity-font-style: bold;
     margin: 8px 0 16px 0;
+    text-shadow: 0 6px 0 rgba(8, 3, 22, 0.55);
 }
 
 .kok .alt-baslik {
-    font-size: 44px;
+    font-size: 48px;
     -unity-font-style: bold;
-    margin: 32px 0 8px 0;
+    color: var(--altin);
+    margin: 36px 0 10px 0;
+    text-shadow: 0 4px 0 rgba(8, 3, 22, 0.55);
 }
 
 .kok .aciklama {
     color: var(--yazi-soluk);
-    font-size: 40px;
+    font-size: 42px;
 }
 
 .kok .ipucu {
     color: var(--yazi-soluk);
-    font-size: 32px;
+    font-size: 34px;
     -unity-text-align: middle-center;
 }
 
@@ -92,16 +110,30 @@
     -unity-text-align: middle-center;
 }
 
+/* Kalan süre: yuvarlak rozet. */
 .kok .sure {
-    font-size: 80px;
+    font-size: 64px;
     -unity-font-style: bold;
-    color: var(--alev);
-    min-width: 120px;
-    -unity-text-align: middle-right;
+    color: var(--yazi);
+    min-width: 128px;
+    height: 128px;
+    padding: 0 12px;
+    -unity-text-align: middle-center;
+    background-color: var(--yuzey);
+    border-width: 6px;
+    border-bottom-width: 12px;
+    border-color: var(--alev);
+    border-bottom-color: #B4480C;
+    border-radius: 64px;
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: rgba(8, 3, 22, 0.8);
 }
 
 .kok .sure-az {
-    color: var(--kirmizi);
+    color: #FFFFFF;
+    background-color: #C8262D;
+    border-color: var(--kirmizi);
+    border-bottom-color: #7A1218;
 }
 
 .kok .sayac {
@@ -109,68 +141,172 @@
     font-size: 32px;
 }
 
-/* ---------- Butonlar ---------- */
+/* ---------- Butonlar ----------
+   Tombul, kabarık düğmeler (Supercell / Duolingo tarzı): degrade yüz, altta koyu "dudak", beyaz kalın yazı
+   kenarlıklı. Basınca içeri göçer. Varsayılan mor; birincil alev; ikincil yarı saydam cam. */
 
 .unity-button.buton {
-    background-color: var(--yuzey-2);
+    background-color: var(--mor);
+    background-image: resource("TheLighter/Gorsel/dugme-ikincil");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
     color: var(--yazi);
     border-width: 0;
-    border-radius: 28px;
-    padding: 24px 40px;
-    margin: 10px 0;
+    border-top-width: 3px;
+    border-top-color: rgba(255, 255, 255, 0.35);
+    border-bottom-width: 14px;
+    border-bottom-color: var(--mor-koyu);
+    border-radius: 40px;
+    padding: 20px 40px 18px 40px;
+    margin: 12px 0;
     /* Dokunma alanı: telefonda ~48 dp (genişlik 1080 birim ≈ 360–412 dp). */
-    min-height: 132px;
-    font-size: 44px;
+    min-height: 140px;
+    font-size: 50px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgba(30, 10, 60, 0.9);
+    text-shadow: 0 5px 0 rgba(20, 6, 40, 0.45);
     white-space: normal;
-    transition-property: background-color, opacity;
-    transition-duration: 0.12s;
+    transition-property: opacity, scale, translate, -unity-background-image-tint-color, background-color;
+    transition-duration: 0.12s, 0.09s, 0.09s, 0.12s, 0.12s;
+    transition-timing-function: ease-out, ease-out-back, ease-out, ease-out, ease-out;
 }
 
 .unity-button.buton:hover {
-    background-color: var(--cizgi);
+    -unity-background-image-tint-color: rgb(255, 245, 255);
 }
 
 .unity-button.buton:active {
-    background-color: var(--alev-koyu);
+    scale: 0.95 0.95;
+    translate: 0 6px;
+    -unity-background-image-tint-color: rgb(225, 215, 240);
 }
 
 .unity-button.buton:disabled {
-    opacity: 0.35;
+    opacity: 0.4;
 }
 
 .unity-button.buton-birincil {
     background-color: var(--alev);
-    color: var(--yazi-koyu);
+    background-image: resource("TheLighter/Gorsel/dugme-birincil");
+    border-bottom-color: #B4480C;
+    border-top-color: rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
+    -unity-text-outline-color: rgba(110, 40, 0, 0.95);
+    text-shadow: 0 5px 0 rgba(120, 45, 0, 0.5);
 }
 
 .unity-button.buton-birincil:hover {
-    background-color: var(--alev-acik);
+    -unity-background-image-tint-color: rgb(255, 248, 235);
 }
 
 .unity-button.buton-birincil:active {
-    background-color: var(--alev-acik);
+    -unity-background-image-tint-color: rgb(240, 215, 190);
 }
 
+/* Mor: ana menüde ikinci büyük düğme (online). */
+.unity-button.buton-mor {
+    background-image: resource("TheLighter/Gorsel/dugme-ikincil");
+}
+
+/* Cam: yarı saydam, ince açık kenar; ikinci derece işler (geri, vazgeç, ayarlar). */
 .unity-button.buton-ikincil {
-    background-color: rgba(0, 0, 0, 0);
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.09);
     border-width: 3px;
-    border-color: var(--cizgi);
+    border-color: rgba(255, 255, 255, 0.2);
+    border-top-color: rgba(255, 255, 255, 0.3);
+    border-bottom-width: 12px;
+    border-bottom-color: var(--dudak);
+    -unity-text-outline-width: 0;
+    text-shadow: 0 4px 0 rgba(8, 3, 22, 0.5);
+}
+
+.unity-button.buton-ikincil:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.unity-button.buton-ikincil:active {
+    background-color: rgba(255, 255, 255, 0.05);
 }
 
 .unity-button.buton-buyuk {
-    min-height: 160px;
-    font-size: 54px;
+    min-height: 172px;
+    font-size: 60px;
+    border-radius: 48px;
+    border-bottom-width: 16px;
+    -unity-text-outline-width: 2.5px;
 }
 
 .unity-button.buton-kucuk {
     /* Küçük görünür ama parmak için yeterince yüksek (~40 dp). */
     min-height: 112px;
-    padding: 16px 32px;
+    padding: 12px 30px 10px 30px;
     margin: 0;
-    font-size: 34px;
-    border-radius: 20px;
+    font-size: 36px;
+    border-radius: 30px;
+    border-bottom-width: 10px;
+    -unity-text-outline-width: 1.5px;
+}
+
+/* Sil, engelle: kırmızı. */
+.unity-button.sil {
+    background-image: resource("TheLighter/Gorsel/dugme-tehlike");
+    background-color: var(--kirmizi);
+    border-bottom-color: #8B1E25;
+    border-width: 0;
+    border-top-width: 3px;
+    border-top-color: rgba(255, 255, 255, 0.4);
+    border-bottom-width: 10px;
+    -unity-text-outline-color: rgba(90, 10, 15, 0.9);
+}
+
+/* Solunda ikon olan düğme: ikon sola yaslı, yazı ortada kalır. */
+.unity-button.ikonlu {
+    padding-left: 120px;
+    padding-right: 72px;
+}
+
+.unity-button.buton-kucuk.ikonlu {
+    padding-left: 88px;
+    padding-right: 32px;
+}
+
+.buton-ikon {
+    position: absolute;
+    left: 40px;
+    top: 0;
+    bottom: 0;
+    width: 64px;
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+}
+
+.buton-buyuk > .buton-ikon {
+    width: 76px;
+    left: 48px;
+}
+
+.buton-kucuk > .buton-ikon {
+    width: 44px;
+    left: 30px;
+}
+
+/* Ana düğme nefes alır (Arayuz.Nefes): yavaşça büyüyüp küçülür, basınca yine hızla göçer. */
+.unity-button.buton.nefes-al {
+    transition-property: opacity, scale, translate, -unity-background-image-tint-color;
+    transition-duration: 0.12s, 0.9s, 0.09s, 0.12s;
+    transition-timing-function: ease-out, ease-in-out-sine, ease-out, ease-out;
+}
+
+.unity-button.buton.nefes-al.nefes {
+    scale: 1.045 1.045;
+}
+
+.unity-button.buton.nefes-al:active {
+    scale: 0.95 0.95;
+    translate: 0 6px;
+    transition-duration: 0.12s, 0.09s, 0.09s, 0.12s;
 }
 
 /* ---------- Ana menü ---------- */
@@ -182,10 +318,20 @@
     -unity-text-align: middle-center;
 }
 
+/* Logonun altındaki şerit: "Gizli sorulu parti oyunu". */
 .kok .logo-alt {
-    font-size: 44px;
-    color: var(--yazi-soluk);
+    font-size: 40px;
+    -unity-font-style: bold;
+    color: var(--yazi);
     -unity-text-align: middle-center;
+    align-self: center;
+    background-color: rgba(123, 92, 255, 0.35);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.18);
+    border-radius: 40px;
+    padding: 6px 36px;
+    margin-top: 4px;
+    letter-spacing: 2px;
 }
 
 .menu-perde {
@@ -194,16 +340,22 @@
     right: 0;
     top: 0;
     bottom: 0;
-    background-color: rgba(10, 8, 14, 0.92);
+    background-color: rgba(9, 4, 24, 0.86);
     justify-content: center;
     padding: 80px 56px;
 }
 
+/* Katman kutusu: kabarık kart. */
 .menu-kutu {
     background-color: var(--yuzey);
-    border-radius: 36px;
+    border-radius: 48px;
     padding: 48px;
     max-height: 100%;
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.22);
+    border-bottom-width: 16px;
+    border-bottom-color: var(--dudak);
 }
 
 /* ---------- Kurulum ---------- */
@@ -214,10 +366,16 @@
     margin: 6px 0;
 }
 
-.kok .isim-no {
-    width: 80px;
-    color: var(--yazi-soluk);
-    -unity-text-align: middle-left;
+/* İsim satırında oyuncunun alacağı avatar (sıra numarası yerine). */
+.isim-no {
+    width: 104px;
+    height: 88px;
+    justify-content: center;
+}
+
+.isim-avatar {
+    width: 84px;
+    height: 84px;
 }
 
 .isim-kutusu {
@@ -225,16 +383,30 @@
     margin: 0 16px 0 0;
 }
 
-.isim-kutusu .unity-base-text-field__input {
-    background-color: var(--yuzey);
+/* Yazı kutuları: koyu, kalın kenarlı; odaklanınca kenar alev rengi. */
+.isim-kutusu .unity-base-text-field__input,
+.soru-kutusu .unity-base-text-field__input {
+    background-color: rgba(9, 4, 24, 0.55);
     border-color: var(--cizgi);
-    border-width: 3px;
-    border-radius: 20px;
-    padding: 16px 24px;
-    min-height: 100px;
-    font-size: 44px;
+    border-width: 4px;
+    border-top-width: 6px;
+    border-top-color: rgba(9, 4, 24, 0.7);
     color: var(--yazi);
+}
+
+.isim-kutusu .unity-base-text-field__input {
+    border-radius: 28px;
+    padding: 14px 28px;
+    min-height: 108px;
+    font-size: 46px;
     -unity-text-align: middle-left;
+}
+
+.isim-kutusu:focus .unity-base-text-field__input,
+.isim-kutusu .unity-base-text-field__input:focus,
+.soru-kutusu:focus .unity-base-text-field__input,
+.soru-kutusu .unity-base-text-field__input:focus {
+    border-color: var(--alev);
 }
 
 .secenekler {
@@ -242,16 +414,34 @@
     flex-wrap: wrap;
 }
 
+/* Kurulum seçenekleri: cam çipler; seçili olan alev rengi ve biraz büyük. */
 .unity-button.secenek {
     min-height: 116px;
     margin: 8px 16px 8px 0;
-    padding: 16px 32px;
-    font-size: 38px;
+    padding: 14px 34px 12px 34px;
+    font-size: 40px;
+    border-radius: 36px;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0.16);
+    border-bottom-width: 10px;
+    border-bottom-color: var(--dudak);
+    -unity-text-outline-width: 0;
+    transition-property: scale, translate, background-color, border-color, opacity;
+    transition-duration: 0.18s, 0.09s, 0.12s, 0.12s, 0.12s;
+    transition-timing-function: ease-out-back, ease-out, ease-out, ease-out, ease-out;
 }
 
 .unity-button.secenek.secili {
+    background-image: resource("TheLighter/Gorsel/dugme-birincil");
     background-color: var(--alev);
-    color: var(--yazi-koyu);
+    border-color: rgba(255, 255, 255, 0.5);
+    border-bottom-color: #B4480C;
+    color: #FFFFFF;
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgba(110, 40, 0, 0.95);
+    scale: 1.05 1.05;
 }
 
 /* ---------- Oyun ekranı ---------- */
@@ -260,15 +450,25 @@
     padding: 0;
 }
 
+/* Üst çubuk: tur ve durum, cam haplar halinde. */
 .ust-cubuk {
     flex-direction: row;
     align-items: center;
-    padding: 24px 56px 0 56px;
+    padding: 24px 40px 0 40px;
 }
 
 .kok .ust-cubuk-yazi {
-    color: var(--yazi-soluk);
+    color: var(--yazi);
     font-size: 36px;
+    -unity-font-style: bold;
+    background-color: rgba(9, 4, 24, 0.45);
+    border-radius: 40px;
+    padding: 10px 28px;
+    margin-right: 12px;
+}
+
+.ust-cubuk .unity-button.buton-kucuk {
+    margin-left: 12px;
 }
 
 .govde {
@@ -287,32 +487,59 @@
     flex-wrap: wrap;
 }
 
+/* Oyuncu çipi: avatar + isim, cam. Seçilince alev kenar, büyür. */
 .unity-button.cip {
     flex-direction: row;
     align-items: center;
-    background-color: var(--yuzey);
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.08);
     border-width: 4px;
-    border-color: var(--yuzey);
-    border-radius: 60px;
-    padding: 16px 32px;
+    border-color: rgba(255, 255, 255, 0.14);
+    border-bottom-width: 10px;
+    border-bottom-color: var(--dudak);
+    border-radius: 64px;
+    padding: 10px 32px 8px 12px;
     margin: 8px 16px 8px 0;
     min-height: 112px;
+    transition-property: scale, translate, border-color, background-color;
+    transition-duration: 0.18s, 0.09s, 0.15s, 0.15s;
+    transition-timing-function: ease-out-back, ease-out, ease-out, ease-out;
 }
 
 .unity-button.cip.secili {
     border-color: var(--alev);
-    background-color: var(--alev-koyu);
+    border-bottom-color: #B4480C;
+    background-color: rgba(255, 159, 28, 0.28);
+    scale: 1.06 1.06;
+}
+
+/* Avatar: oyuncunun renginde yuvarlak surat (Arayuz.Avatar). Boyutu sınıfından. */
+.avatar {
+    -unity-background-scale-mode: scale-to-fit;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+.avatar-yuz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .renk-noktasi {
-    width: 40px;
-    height: 40px;
-    border-radius: 20px;
+    width: 80px;
+    height: 80px;
     margin-right: 16px;
 }
 
 .kok .cip-yazi {
-    font-size: 42px;
+    font-size: 44px;
+    -unity-font-style: bold;
     margin: 0;
 }
 
@@ -323,29 +550,33 @@
 }
 
 .perde-renk {
-    width: 180px;
-    height: 180px;
-    border-radius: 90px;
+    width: 240px;
+    height: 240px;
     align-self: center;
     margin-bottom: 40px;
 }
 
 .kok .perde-ust {
     color: var(--yazi-soluk);
-    font-size: 46px;
+    font-size: 48px;
     -unity-text-align: middle-center;
 }
 
+/* "Telefonu Ayşe'ye ver": en büyük yazı, altın renk, kalın kenar ve gölge. */
 .kok .perde-buyuk {
-    font-size: 96px;
+    font-size: 100px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    color: var(--altin);
     margin: 24px 0;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(60, 20, 0, 0.9);
+    text-shadow: 0 8px 0 rgba(8, 3, 22, 0.6);
 }
 
 .kok .perde-alt {
     color: var(--yazi-soluk);
-    font-size: 38px;
+    font-size: 40px;
     -unity-text-align: middle-center;
     margin-bottom: 24px;
 }
@@ -357,14 +588,10 @@
 }
 
 .soru-kutusu .unity-base-text-field__input {
-    background-color: var(--yuzey);
-    border-color: var(--cizgi);
-    border-width: 3px;
-    border-radius: 24px;
-    padding: 24px;
-    min-height: 280px;
-    font-size: 46px;
-    color: var(--yazi);
+    border-radius: 36px;
+    padding: 28px;
+    min-height: 300px;
+    font-size: 48px;
     -unity-text-align: upper-left;
 }
 
@@ -374,20 +601,27 @@
 
 /* Cevap seçme: basılı tut ve oku */
 
+/* Basılı tutulan gizli kart: kalın alev kenar, altta dudak; basınca içeri göçer. */
 .okuma-alani {
     background-color: var(--yuzey);
     border-color: var(--alev);
-    border-width: 4px;
-    border-radius: 32px;
+    border-width: 6px;
+    border-bottom-width: 18px;
+    border-bottom-color: #B4480C;
+    border-radius: 48px;
     min-height: 440px;
     padding: 40px;
     margin: 16px 0 8px 0;
     justify-content: center;
     align-items: stretch;
+    transition-property: background-color, scale, translate;
+    transition-duration: 0.12s, 0.12s, 0.12s;
 }
 
 .okuma-alani.basili {
-    background-color: var(--alev-koyu);
+    background-color: #5A2A12;
+    scale: 0.98 0.98;
+    translate: 0 6px;
 }
 
 .kok .okuma-ipucu {
@@ -397,9 +631,10 @@
 }
 
 .kok .okuma-soru {
-    font-size: 60px;
+    font-size: 62px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
+    text-shadow: 0 5px 0 rgba(8, 3, 22, 0.55);
 }
 
 /* Mini oyun: bölünmüş ekran */
@@ -419,8 +654,10 @@
 }
 
 .ayrac {
-    height: 8px;
+    height: 12px;
+    border-radius: 6px;
     background-color: var(--alev);
+    margin: 0 40px;
 }
 
 /* Bölünmüş ekranda iki kişinin parmağı birbirine değmesin: ortada boşluk (~25 dp her yanda). */
@@ -435,8 +672,9 @@
 }
 
 .kok .yari-isim {
-    font-size: 56px;
+    font-size: 58px;
     -unity-font-style: bold;
+    text-shadow: 0 4px 0 rgba(8, 3, 22, 0.55);
 }
 
 .kok .yari-rol {
@@ -450,13 +688,18 @@
     -unity-text-align: middle-center;
 }
 
+/* Şerit: kısa duyuru (süre doldu, beraberlik, tetik...). */
 .kok .banner {
     background-color: var(--alev-koyu);
-    color: var(--alev);
-    border-radius: 20px;
-    padding: 16px 24px;
+    color: var(--alev-acik);
+    border-radius: 32px;
+    border-width: 3px;
+    border-color: rgba(255, 159, 28, 0.45);
+    border-bottom-width: 10px;
+    border-bottom-color: var(--dudak);
+    padding: 16px 28px;
     margin: 12px 0;
-    font-size: 38px;
+    font-size: 40px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -466,21 +709,41 @@
     margin: 16px -8px 0 -8px;
 }
 
+/* Mini oyun seçimleri: büyük kartlar. Resimliyse (taş, kağıt, makas, zar) resim üstte, yazı altta. */
 .unity-button.secim {
     flex-grow: 1;
     flex-basis: 0;
     margin: 8px;
     padding: 16px 8px;
-    min-height: 220px;
-    font-size: 46px;
+    min-height: 240px;
+    font-size: 48px;
+    border-radius: 44px;
+}
+
+.unity-button.secim.resimli {
+    min-height: 300px;
+    padding: 196px 8px 22px 8px;
+    -unity-text-align: lower-center;
+}
+
+.secim-resim {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: 22px;
+    height: 170px;
 }
 
 /* Sonuç: ifşa, güme, devir */
 
 .el-karti {
     background-color: var(--yuzey);
-    border-radius: 28px;
+    border-radius: 44px;
     padding: 28px 36px;
+    border-width: 3px;
+    border-color: var(--kart-ust);
+    border-bottom-width: 14px;
+    border-bottom-color: var(--dudak);
 }
 
 .kok .el-hamleler {
@@ -495,10 +758,17 @@
     -unity-text-align: middle-center;
 }
 
+/* İfşa: altın-alev kart, büyük beyaz başlık. */
 .ifsa-karti {
     background-color: var(--alev);
-    border-radius: 40px;
-    padding: 56px 48px;
+    background-image: resource("TheLighter/Gorsel/dugme-birincil");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-radius: 56px;
+    padding: 40px 48px 56px 48px;
+    border-width: 4px;
+    border-color: rgba(255, 255, 255, 0.55);
+    border-bottom-width: 20px;
+    border-bottom-color: #B4480C;
 }
 
 .kok .ifsa-karti .unity-label {
@@ -506,42 +776,72 @@
     -unity-text-align: middle-center;
 }
 
-.kok .ifsa-baslik {
-    font-size: 72px;
+.kok .ifsa-karti .ifsa-baslik {
+    font-size: 84px;
     -unity-font-style: bold;
     letter-spacing: 8px;
+    color: #FFFFFF;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(110, 40, 0, 0.95);
+    text-shadow: 0 7px 0 rgba(120, 45, 0, 0.55);
 }
 
 .kok .ifsa-soru {
-    font-size: 66px;
+    font-size: 64px;
     -unity-font-style: bold;
-    margin: 32px 0;
+    margin: 24px 0 28px 0;
 }
 
 .kok .ifsa-alt {
     font-size: 40px;
 }
 
+.ifsa-ikon {
+    align-self: center;
+    width: 150px;
+    height: 150px;
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+/* Güme: soğuk, karanlık kart; soru kilitlendi. */
 .gume-karti {
-    background-color: var(--yuzey);
-    border-radius: 40px;
-    padding: 56px 48px;
+    background-color: #241B3F;
+    border-radius: 56px;
+    padding: 40px 48px 56px 48px;
+    border-width: 4px;
+    border-color: rgba(185, 174, 219, 0.25);
+    border-bottom-width: 20px;
+    border-bottom-color: var(--dudak);
+}
+
+.gume-ikon {
+    align-self: center;
+    width: 140px;
+    height: 140px;
+    -unity-background-image-tint-color: var(--yazi-soluk);
 }
 
 .kok .gume-baslik {
-    font-size: 72px;
+    font-size: 76px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    margin: 16px 0;
+    letter-spacing: 2px;
+    color: var(--yazi-soluk);
+    margin: 8px 0 16px 0;
+    text-shadow: 0 6px 0 rgba(8, 3, 22, 0.6);
 }
 
 /* Oyun sonu */
 
 .son-kart {
     background-color: var(--yuzey);
-    border-radius: 24px;
+    border-radius: 36px;
     padding: 24px 32px;
     margin: 8px 0;
+    border-width: 3px;
+    border-color: var(--kart-ust);
+    border-bottom-width: 12px;
+    border-bottom-color: var(--dudak);
 }
 
 .kok .son-soru {
@@ -560,8 +860,10 @@
 }
 
 .unity-button.secim.secili {
+    background-image: resource("TheLighter/Gorsel/dugme-birincil");
     background-color: var(--alev);
-    color: var(--yazi-koyu);
+    border-bottom-color: #B4480C;
+    scale: 1.04 1.04;
 }
 
 /* Reaksiyon */
@@ -569,7 +871,9 @@
 .reaksiyon-alani {
     flex-grow: 1;
     margin-top: 24px;
-    border-radius: 36px;
+    border-radius: 56px;
+    border-bottom-width: 20px;
+    border-bottom-color: var(--dudak);
     justify-content: center;
     align-items: center;
     transition-property: background-color;
@@ -589,15 +893,12 @@
 }
 
 .kok .reaksiyon-yazi {
-    font-size: 88px;
+    font-size: 96px;
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-}
-
-/* Oyun sonu sayaçları */
-
-.son-satir {
-    margin: 4px 0;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(8, 3, 22, 0.7);
+    text-shadow: 0 8px 0 rgba(8, 3, 22, 0.45);
 }
 
 /* ---------- S3: tekrar oynatma ---------- */
@@ -763,21 +1064,87 @@
 
 /* Unvanlar, grup, paylaşım kartı */
 
+/* Unvan: solda rozet (kupa / madalya / yıldız), ortada unvan ve nedeni, sağda kimin (avatar + isim). */
 .unvan-karti {
+    flex-direction: row;
+    align-items: center;
     background-color: var(--alev-koyu);
-    border-radius: 28px;
-    padding: 24px 32px;
-    margin: 8px 0;
+    border-radius: 44px;
+    padding: 20px 24px;
+    margin: 10px 0;
+    border-width: 4px;
+    border-color: rgba(255, 213, 74, 0.45);
+    border-bottom-width: 14px;
+    border-bottom-color: var(--dudak);
+}
+
+.unvan-rozet {
+    width: 124px;
+    height: 124px;
+    border-radius: 62px;
+    background-image: resource("TheLighter/Gorsel/dugme-birincil");
+    -unity-background-scale-mode: stretch-to-fill;
+    border-width: 4px;
+    border-color: rgba(255, 255, 255, 0.6);
+    border-bottom-width: 10px;
+    border-bottom-color: #B4480C;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.unvan-1 .unvan-rozet {
+    background-image: resource("TheLighter/Gorsel/dugme-ikincil");
+    border-bottom-color: var(--mor-koyu);
+}
+
+.unvan-2 .unvan-rozet {
+    background-image: resource("TheLighter/Gorsel/dugme-yesil");
+    border-bottom-color: #13703A;
+}
+
+.unvan-ikon {
+    width: 72px;
+    height: 72px;
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+.unvan-orta {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0 20px;
 }
 
 .kok .unvan-ad {
-    font-size: 56px;
+    font-size: 54px;
     -unity-font-style: bold;
-    color: var(--alev);
+    color: var(--altin);
+    margin: 0;
+    text-shadow: 0 4px 0 rgba(8, 3, 22, 0.55);
+}
+
+.kok .unvan-neden {
+    font-size: 34px;
+    color: var(--yazi-soluk);
+    margin: 0;
+}
+
+.unvan-kisi {
+    align-items: center;
+    width: 180px;
+    flex-shrink: 0;
+}
+
+.unvan-avatar {
+    width: 104px;
+    height: 104px;
 }
 
 .kok .unvan-kim {
-    font-size: 42px;
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    margin: 4px 0 0 0;
 }
 
 .grup-kutusu {
@@ -1234,6 +1601,7 @@
 }
 
 .unity-button.buton-casus {
+    background-image: none;
     background-color: var(--alev-koyu);
     color: var(--alev-acik);
     border-color: var(--alev);
@@ -1254,6 +1622,7 @@
 
 /* "Bu olamaz": sadece bu cihazda */
 .unity-button.casus-oge.casus-isaretli {
+    background-image: none;
     opacity: 0.35;
     background-color: var(--arka);
 }
@@ -1397,65 +1766,11 @@
     translate: 0 40px;
 }
 
-.menu-kutu {
-    border-width: 2px;
-    border-color: rgba(255, 255, 255, 0.06);
-}
-
-/* Düğmeler: basınca hafifçe içeri göçer. Birincil düğme turuncu degrade. */
-.unity-button.buton {
-    transition-property: background-color, opacity, scale, -unity-background-image-tint-color;
-    transition-duration: 0.12s, 0.12s, 0.08s, 0.12s;
-}
-
-.unity-button.buton:active {
-    scale: 0.96 0.96;
-}
-
-.unity-button.buton-birincil {
-    background-image: resource("TheLighter/Gorsel/dugme-birincil");
-    -unity-background-scale-mode: stretch-to-fill;
-    -unity-background-image-tint-color: rgb(255, 255, 255);
-}
-
-.unity-button.buton-birincil:hover {
-    -unity-background-image-tint-color: rgb(255, 236, 214);
-}
-
-.unity-button.buton-birincil:active {
-    -unity-background-image-tint-color: rgb(235, 200, 170);
-}
-
-.unity-button.buton-birincil:disabled {
-    -unity-background-image-tint-color: rgb(150, 150, 150);
-}
-
-/* Seçilen çip ve seçenek öne çıkar. */
-.unity-button.cip {
-    transition-property: scale, border-color, background-color;
-    transition-duration: 0.15s, 0.15s, 0.15s;
-    transition-timing-function: ease-out-back, ease-out, ease-out;
-}
-
-.unity-button.cip.secili {
-    scale: 1.05 1.05;
-}
-
-.unity-button.secenek {
-    transition-property: scale, background-color, color;
-    transition-duration: 0.15s, 0.12s, 0.12s;
-    transition-timing-function: ease-out-back, ease-out, ease-out;
-}
-
-.unity-button.secenek.secili {
-    scale: 1.04 1.04;
-}
-
 /* Perdedeki büyük renk: telefon kimdeyse onun rengi atar gibi büyüyüp küçülür, arkasında kendi renginde hale. */
 .perde-renk-kap {
     align-self: center;
-    width: 180px;
-    height: 180px;
+    width: 240px;
+    height: 240px;
     margin-bottom: 40px;
 }
 
@@ -1483,16 +1798,15 @@
 }
 
 .perde-renk {
-    border-width: 12px;
-    border-color: rgba(255, 255, 255, 0.14);
-    transition-property: scale, border-color;
+    transition-property: scale, rotate;
     transition-duration: 0.9s, 0.9s;
     transition-timing-function: ease-in-out-sine, ease-in-out-sine;
 }
 
+/* Avatar atar ve hafifçe sallanır: "telefon sende". */
 .perde-renk.nabiz {
-    scale: 1.12 1.12;
-    border-color: rgba(255, 255, 255, 0.32);
+    scale: 1.1 1.1;
+    rotate: -5deg;
 }
 
 /* Kalan süre azalınca saniyede iki kez atar. */
@@ -1542,52 +1856,6 @@
     opacity: 0;
 }
 
-/* Logo: alev titrer, yazı parlar. */
-.kok .logo {
-    text-shadow: 0 4px 18px rgba(255, 138, 31, 0.45);
-    letter-spacing: 2px;
-}
-
-.logo-alev,
-.logo-alev-kucuk {
-    align-self: center;
-    width: 220px;
-    height: 220px;
-    margin-bottom: 8px;
-}
-
-.logo-alev-kucuk {
-    width: 150px;
-    height: 150px;
-    margin-bottom: 0;
-}
-
-.alev-hale {
-    position: absolute;
-    left: -110px;
-    right: -110px;
-    top: -90px;
-    bottom: -130px;
-    background-image: resource("TheLighter/Gorsel/isik");
-    -unity-background-scale-mode: stretch-to-fill;
-    transition-property: opacity;
-    transition-duration: 0.14s;
-}
-
-.alev-resim {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    background-image: resource("TheLighter/Gorsel/alev");
-    -unity-background-scale-mode: scale-to-fit;
-    transform-origin: 50% 85%;
-    transition-property: scale, rotate;
-    transition-duration: 0.14s, 0.14s;
-    transition-timing-function: ease-in-out, ease-in-out;
-}
-
 /* Mini oyun perdesi: çakmak B'nin renginden C'nin rengine dönerek uçar. */
 .ucus {
     align-self: center;
@@ -1599,11 +1867,8 @@
 }
 
 .ucus-nokta {
-    width: 90px;
-    height: 90px;
-    border-radius: 45px;
-    border-width: 8px;
-    border-color: rgba(255, 255, 255, 0.15);
+    width: 120px;
+    height: 120px;
 }
 
 .ucan-alev {
@@ -1624,4 +1889,489 @@
     rotate: -720deg;
     scale: 0.5 0.5;
     translate: 0 -60px;
+}
+
+/* =====================================================================
+   Parti görünümü: logo, ikonlar, sayaç kartları, karşılaşma kartı, canlar, konfeti.
+   Kartların hepsi aynı dili konuşur: yuvarlak köşe, üstte ince açık kenar, altta koyu dudak.
+   ===================================================================== */
+
+/* ---------- Ortak: resim, ikon ---------- */
+
+.resim {
+    -unity-background-scale-mode: scale-to-fit;
+    flex-shrink: 0;
+}
+
+.ikon {
+    width: 56px;
+    height: 56px;
+    -unity-background-image-tint-color: var(--yazi);
+}
+
+/* ---------- Logo ---------- */
+
+.logo-kap {
+    align-self: stretch;
+    height: 420px;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-kap-kucuk {
+    align-self: stretch;
+    height: 260px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* Arkada dönen ışık huzmeleri: alev renginde, yumuşak. */
+.logo-isinlar {
+    position: absolute;
+    width: 1100px;
+    height: 1100px;
+    left: 50%;
+    top: 50%;
+    translate: -550px -550px;
+    -unity-background-image-tint-color: rgba(255, 190, 90, 0.5);
+}
+
+.logo-kap-kucuk > .logo-isinlar {
+    width: 700px;
+    height: 700px;
+    translate: -350px -350px;
+}
+
+.logo-resim {
+    width: 900px;
+    height: 240px;
+    max-width: 100%;
+}
+
+.logo-kap-kucuk > .logo-resim {
+    width: 640px;
+    height: 170px;
+}
+
+/* ---------- Ana menü ---------- */
+
+.ana-menu {
+    padding-top: 24px;
+}
+
+.menu-alt-satir {
+    margin: 0 -8px;
+}
+
+.unity-button.menu-alt-dugme {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 12px 8px;
+    font-size: 42px;
+    padding-left: 96px;
+    padding-right: 28px;
+}
+
+.menu-alt-dugme > .buton-ikon {
+    left: 30px;
+    width: 52px;
+}
+
+/* Çıkış: en sade, ekranın dibinde. */
+.unity-button.buton-sade {
+    background-image: none;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    min-height: 112px;
+    font-size: 38px;
+    color: var(--yazi-soluk);
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.buton-sade > .buton-ikon {
+    -unity-background-image-tint-color: var(--yazi-soluk);
+}
+
+/* ---------- Kartlar: ortak dudak ---------- */
+
+.kaos-karti,
+.gorev-karti,
+.hafiza-karti,
+.ceza-karti,
+.rol-karti,
+.kostebek-acilis,
+.takim-skor,
+.takim-sutun,
+.paylasim-karti {
+    border-bottom-width: 16px;
+    border-bottom-color: var(--dudak);
+    border-top-left-radius: 48px;
+    border-top-right-radius: 48px;
+    border-bottom-left-radius: 48px;
+    border-bottom-right-radius: 48px;
+}
+
+.gece-bulgu,
+.lobi-oyuncu,
+.cip-salt {
+    border-bottom-width: 8px;
+    border-bottom-color: var(--dudak);
+    border-top-width: 2px;
+    border-top-color: var(--kart-ust);
+}
+
+.lobi-oyuncu {
+    border-radius: 36px;
+    padding: 10px 20px;
+    min-height: 104px;
+}
+
+.cip-salt {
+    border-radius: 60px;
+    padding: 8px 28px 8px 8px;
+}
+
+.kok .bildirim {
+    border-width: 4px;
+    border-bottom-width: 12px;
+    border-bottom-color: var(--dudak);
+    border-radius: 40px;
+    font-size: 40px;
+    -unity-font-style: bold;
+}
+
+.kok .lobi-rozet {
+    -unity-font-style: bold;
+    border-radius: 24px;
+    padding: 4px 18px;
+}
+
+.kok .oda-kodu {
+    font-size: 132px;
+    color: var(--altin);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(60, 20, 0, 0.9);
+    text-shadow: 0 8px 0 rgba(8, 3, 22, 0.6);
+}
+
+.kok .logo {
+    color: var(--altin);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(60, 20, 0, 0.9);
+    text-shadow: 0 8px 0 rgba(8, 3, 22, 0.6);
+}
+
+/* ---------- İsim satırı ---------- */
+
+.isim-satiri {
+    margin: 8px 0;
+}
+
+/* ---------- Oyun sonu ---------- */
+
+.son-kupa {
+    align-self: center;
+    width: 180px;
+    height: 180px;
+    -unity-background-image-tint-color: var(--altin);
+}
+
+.oyun-sonu > .logo {
+    font-size: 120px;
+    margin-top: -8px;
+}
+
+.kart-logo {
+    align-self: stretch;
+    height: 200px;
+    margin-bottom: 8px;
+}
+
+/* İkonların anlamı: küçük, soluk bir satır. */
+.sayac-aciklama {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0 0 8px 0;
+}
+
+.sayac-aciklama > .sayac-ikon {
+    width: 40px;
+    height: 40px;
+    margin-left: 18px;
+}
+
+.kok .sayac-anlam {
+    font-size: 32px;
+    color: var(--yazi-soluk);
+    margin: 0 0 0 8px;
+}
+
+/* Her oyuncuya bir kart: avatar, isim, üç sayaç hapı. */
+.sayac-karti {
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--yuzey);
+    border-radius: 48px;
+    padding: 12px 16px 12px 12px;
+    margin: 8px 0;
+    border-width: 3px;
+    border-color: var(--kart-ust);
+    border-bottom-width: 12px;
+    border-bottom-color: var(--dudak);
+}
+
+.sayac-avatar {
+    width: 96px;
+    height: 96px;
+    margin-right: 16px;
+}
+
+.kok .sayac-isim {
+    font-size: 44px;
+    -unity-font-style: bold;
+    flex-shrink: 1;
+    margin: 0;
+}
+
+.sayac {
+    flex-direction: row;
+    align-items: center;
+    border-radius: 40px;
+    padding: 6px 18px 6px 12px;
+    margin-left: 10px;
+    min-width: 128px;
+    border-bottom-width: 6px;
+    border-bottom-color: var(--dudak);
+}
+
+.sayac-ikon {
+    width: 44px;
+    height: 44px;
+    margin-right: 6px;
+    -unity-background-image-tint-color: #FFFFFF;
+}
+
+.kok .sayac-deger {
+    font-size: 46px;
+    -unity-font-style: bold;
+    margin: 0;
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgba(8, 3, 22, 0.6);
+}
+
+.sayac-goz {
+    background-color: #2F7BD6;
+}
+
+.sayac-ates {
+    background-color: #E2611A;
+}
+
+.sayac-kilit {
+    background-color: #6A4BD8;
+}
+
+/* Açıklama satırındaki ikonlar hap değil, sadece renkli. */
+.sayac-aciklama > .sayac-goz {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: #7FB8FF;
+}
+
+.sayac-aciklama > .sayac-ates {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: #FFA05A;
+}
+
+.sayac-aciklama > .sayac-kilit {
+    background-color: rgba(0, 0, 0, 0);
+    -unity-background-image-tint-color: #B9A6FF;
+}
+
+.sayac-sifir {
+    opacity: 0.4;
+}
+
+/* ---------- Mini oyun sonucu: karşılaşma kartı ---------- */
+
+.el-vs {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.el-taraf {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+}
+
+.el-ust {
+    height: 76px;
+    justify-content: flex-end;
+}
+
+.el-kupa {
+    width: 72px;
+    height: 72px;
+    -unity-background-image-tint-color: var(--altin);
+}
+
+.el-avatar {
+    width: 132px;
+    height: 132px;
+}
+
+.el-hamle {
+    width: 170px;
+    height: 170px;
+    margin-top: -24px;
+}
+
+.el-sayi {
+    width: 120px;
+    height: 120px;
+    margin-top: -12px;
+    border-radius: 60px;
+    background-color: #FFFFFF;
+    border-width: 6px;
+    border-color: #241030;
+    border-bottom-width: 12px;
+    justify-content: center;
+    align-items: center;
+}
+
+.kok .el-sayi-yazi {
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: #241030;
+    margin: 0;
+}
+
+.el-kaybeden-taraf {
+    opacity: 0.55;
+}
+
+.kok .el-vs-yazi {
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: var(--kirmizi);
+    margin: 0 8px 60px 8px;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgba(60, 0, 10, 0.9);
+    text-shadow: 0 6px 0 rgba(8, 3, 22, 0.6);
+    rotate: -8deg;
+}
+
+.kok .el-karti .el-hamleler {
+    font-size: 34px;
+    color: var(--yazi-soluk);
+}
+
+/* ---------- Rus Ruleti: canlar ---------- */
+
+.can-cipi {
+    padding-right: 20px;
+}
+
+.canlar {
+    margin-left: 12px;
+}
+
+.can-ikon {
+    width: 40px;
+    height: 40px;
+    margin: 0 2px;
+    -unity-background-image-tint-color: var(--kirmizi);
+}
+
+.can-elendi {
+    -unity-background-image-tint-color: var(--yazi-soluk);
+}
+
+.kok .can-sayi {
+    font-size: 38px;
+    -unity-font-style: bold;
+    color: var(--kirmizi);
+    margin: 0 0 0 4px;
+}
+
+.kok .lobi-rozet.can-devret {
+    margin-left: 12px;
+}
+
+/* ---------- Konfeti ---------- */
+
+.konfeti {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.konfeti-parca {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* ---------- Kalın yazılar: Baloo 2 ExtraBold ----------
+   Kalın istenen her yazı ayrı bir font dosyasından (yapay kalınlaştırma yerine). Yeni bir kalın sınıf eklenirse buraya da. */
+.kok .baslik,
+.kok .alt-baslik,
+.kok .sure,
+.kok .logo,
+.kok .logo-alt,
+.kok .perde-buyuk,
+.kok .okuma-soru,
+.kok .yari-isim,
+.kok .yari-durum,
+.kok .banner,
+.kok .el-kazanan,
+.kok .ifsa-baslik,
+.kok .ifsa-soru,
+.kok .gume-baslik,
+.kok .son-soru,
+.kok .reaksiyon-yazi,
+.kok .kaos-ust,
+.kok .kaos-ad,
+.kok .isi,
+.kok .ceza-cark,
+.kok .ceza-kim,
+.kok .ceza-tur,
+.kok .gorev-zorluk,
+.kok .gorev-metin,
+.kok .unvan-ad,
+.kok .unvan-kim,
+.kok .kart-grup,
+.kok .oda-kodu,
+.kok .rol-ad,
+.kok .kostebek-isim,
+.kok .kostebek-kazanan,
+.kok .takim-ad,
+.kok .takim-puan,
+.kok .takim-ust-puan,
+.kok .ust-cubuk-yazi,
+.kok .cip-yazi,
+.kok .bildirim,
+.kok .lobi-rozet,
+.kok .sayac-isim,
+.kok .sayac-deger,
+.kok .el-vs-yazi,
+.kok .el-sayi-yazi,
+.kok .can-sayi,
+.kok .kod-kutusu .unity-text-element,
+.kok .unity-button.buton {
+    -unity-font-definition: resource("TheLighter/Yazi/Baloo2-ExtraBold");
+    -unity-font-style: normal;
+}
+
+/* Sohbette avatar küçük: satırlar sık. */
+.sohbet-satir > .renk-noktasi {
+    width: 56px;
+    height: 56px;
+    margin-right: 4px;
 }

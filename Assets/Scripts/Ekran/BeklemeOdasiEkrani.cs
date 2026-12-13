@@ -41,7 +41,7 @@ namespace TheLighter.Istemci
             if (OnlineYonetici.SohbetVar)
             {
                 sohbet = online.SohbetPaneliKur(islemler.Ac);
-                sohbetDugmesi = Buton(Metin.Al("sohbet.ac"), sohbet.Ac, "buton-kucuk");
+                sohbetDugmesi = IkonluButon("sohbet", Metin.Al("sohbet.ac"), sohbet.Ac, "buton-kucuk");
                 ust.Add(sohbetDugmesi);
             }
             Kok.Add(ust);

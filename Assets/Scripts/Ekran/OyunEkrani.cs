@@ -89,7 +89,7 @@ namespace TheLighter.Istemci
             if (online != null && OnlineYonetici.SohbetVar)
             {
                 sohbet = online.SohbetPaneliKur(islemler.Ac);
-                sohbetDugmesi = Buton(Metin.Al("sohbet.ac"), sohbet.Ac, "buton-kucuk");
+                sohbetDugmesi = IkonluButon("sohbet", Metin.Al("sohbet.ac"), sohbet.Ac, "buton-kucuk");
                 ustCubuk.Add(sohbetDugmesi);
             }
             if (online != null)
@@ -111,7 +111,7 @@ namespace TheLighter.Istemci
                 rolPerdesi = Kutu("menu-perde", "gizli");
                 ustCubuk.Add(Buton(Metin.Al("casus.rolum"), RolumuAc, "buton-kucuk"));
             }
-            ustCubuk.Add(Buton(Metin.Al("oyun.menu"), MenuyuAc, "buton-kucuk"));
+            ustCubuk.Add(IkonluButon("menu", Metin.Al("oyun.menu"), MenuyuAc, "buton-kucuk"));
             Kok.Add(ustCubuk);
 
             if (akis.Ayarlar.Oyun == OyunTuru.Casus)
@@ -379,8 +379,9 @@ namespace TheLighter.Istemci
             govde.Clear();
             parca = ParcaKur(e);
             govde.Add(parca.Kok);
-            // Her yeni ekran parçası süzülerek gelir; telefon el değiştirirken göze bir "geçiş" verir.
+            // Her yeni ekran parçası süzülerek gelir; telefon el değiştirirken göze bir "geçiş" verir. İçindekiler sırayla.
             Belir(parca.Kok);
+            SiraylaBelir(parca.Kok);
             parca.Guncelle(e);
 
             casusSeridi?.Guncelle(e);

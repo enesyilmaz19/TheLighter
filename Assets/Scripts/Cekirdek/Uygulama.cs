@@ -133,6 +133,8 @@ namespace TheLighter.Istemci
             baglaniyor = BaglaniyorKatmani();
             kok.Add(baglaniyor);
             root.Add(kok);
+            // İfşa ve oyun sonu konfetisi her şeyin üstünde.
+            Konfeti.Katman = kok;
             OlcekVeGuvenliAlan(true);
         }
 
@@ -259,15 +261,20 @@ namespace TheLighter.Istemci
             sahne.Clear();
             ekran = yeni;
             sahne.Add(yeni.Kok);
-            // Yeni ekran hafifçe aşağıdan süzülerek gelir (Stil.uss ".ekran.giris").
+            // Yeni ekran hafifçe aşağıdan süzülerek gelir (Stil.uss ".ekran.giris"), içindekiler sırayla.
             Arayuz.Belir(yeni.Kok);
+            Arayuz.SiraylaBelir(yeni.Kok);
             kivilcimlar.Sakin = yeni is OyunEkrani;
             GeceModu(false);
             YanlariKur();
         }
 
-        /// <summary>Oyun sonu: kıvılcımlar bir süre hızlanıp parlar.</summary>
-        public void Kutla() => kivilcimlar.Kutla();
+        /// <summary>Oyun sonu: konfeti patlar, kıvılcımlar bir süre hızlanıp parlar.</summary>
+        public void Kutla()
+        {
+            kivilcimlar.Kutla();
+            Konfeti.Patlat(120, 0.5f, 0.3f);
+        }
 
         /// <summary>Çakmak Gecesi'nin gecesi: arka plan maviye döner, kıvılcımlar söner gibi azalır.</summary>
         public void GeceModu(bool gece)

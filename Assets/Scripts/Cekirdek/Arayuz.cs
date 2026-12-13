@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,6 +8,13 @@ namespace TheLighter.Istemci
     /// <summary>UI Toolkit öğelerini kısa yoldan kurmak için. Görünüş Stil.uss'te, burada sadece sınıf adları.</summary>
     public static class Arayuz
     {
+        /// <summary>Resources altındaki görseller (Assets/UI/Kaynak~/uret.py üretir).</summary>
+        const string GorselYolu = "TheLighter/Gorsel/";
+
+        /// <summary>Avatar yüzü sayısı (avatar-yuz-0..5). Oyuncunun rengi kaçıncıysa yüzü de ona göre.</summary>
+        public const int YuzSayisi = 6;
+
+        static readonly Dictionary<string, Texture2D> dokular = new Dictionary<string, Texture2D>();
         static readonly Color32[] OyuncuRenkleri =
         {
             new Color32(0xFF, 0x6B, 0x6B, 0xFF),
@@ -82,30 +90,6 @@ namespace TheLighter.Istemci
             e.schedule.Execute(() => e.ToggleInClassList(sinif)).Every(ms);
         }
 
-        /// <summary>
-        /// Titreyen alev: logonun üstündeki alev resmi, arkasında hale. Ana menüde ve kabul ekranında.
-        /// </summary>
-        public static VisualElement Alev(string sinif = "logo-alev")
-        {
-            var kap = Kutu(sinif);
-            kap.pickingMode = PickingMode.Ignore;
-            var hale = Kutu("alev-hale");
-            hale.pickingMode = PickingMode.Ignore;
-            var resim = Kutu("alev-resim");
-            resim.pickingMode = PickingMode.Ignore;
-            kap.Add(hale);
-            kap.Add(resim);
-            var r = new System.Random();
-            resim.schedule.Execute(() =>
-            {
-                float s = 0.95f + (float)r.NextDouble() * 0.1f;
-                resim.style.scale = new Scale(new Vector3(s, 0.96f + (float)r.NextDouble() * 0.1f, 1f));
-                resim.style.rotate = new Rotate(new Angle(-3f + (float)r.NextDouble() * 6f, AngleUnit.Degree));
-                hale.style.opacity = 0.55f + (float)r.NextDouble() * 0.45f;
-            }).Every(140);
-            return kap;
-        }
-
         public static Label Yazi(string metin, params string[] siniflar)
         {
             var l = new Label(metin);
@@ -132,11 +116,93 @@ namespace TheLighter.Istemci
             return OyuncuRenkleri[((renk % n) + n) % n];
         }
 
+        // ---------- Görseller ----------
+
+        /// <summary>Resources/TheLighter/Gorsel altındaki bir doku (bir kez yüklenir). Yoksa null: öğe boş kalır, oyun bozulmaz.</summary>
+        public static Texture2D Doku(string ad)
+        {
+            if (!dokular.TryGetValue(ad, out var doku) || doku == null)
+            {
+                doku = Resources.Load<Texture2D>(GorselYolu + ad);
+                dokular[ad] = doku;
+            }
+            return doku;
+        }
+
+        /// <summary>Bir görsel: boyutu ve yeri sınıfından (Stil.uss), oranı korunur. Dokunmaya kapalı.</summary>
+        public static VisualElement Resim(string ad, params string[] siniflar)
+        {
+            var v = Kutu(siniflar);
+            v.AddToClassList("resim");
+            v.pickingMode = PickingMode.Ignore;
+            var doku = Doku(ad);
+            if (doku != null) v.style.backgroundImage = new StyleBackground(doku);
+            return v;
+        }
+
+        /// <summary>Beyaz ikon (Material Symbols); rengi Stil.uss'te boyanır.</summary>
+        public static VisualElement Ikon(string ad, params string[] siniflar)
+        {
+            var v = Resim("ikon-" + ad, siniflar);
+            v.AddToClassList("ikon");
+            return v;
+        }
+
+        /// <summary>Solunda ikon olan düğme (ana menü, büyük eylemler). Yazı yine ortada.</summary>
+        public static Button IkonluButon(string ikon, string metin, Action tik, params string[] siniflar)
+        {
+            var b = Buton(metin, tik, siniflar);
+            b.AddToClassList("ikonlu");
+            b.Add(Ikon(ikon, "buton-ikon"));
+            return b;
+        }
+
+        /// <summary>
+        /// Oyuncunun avatarı: kendi renginde yuvarlak bir surat. Her renk sırasına bir yüz düşer (gülen, göz kırpan,
+        /// gözlüklü...). 10 renk, 6 yüz: 10'dan kalabalıkta aynı renge düşen iki kişi yüzünden ayırt edilir.
+        /// </summary>
+        public static VisualElement Avatar(int renk, string sinif = "renk-noktasi")
+        {
+            var v = Resim("avatar-govde", sinif, "avatar");
+            v.style.unityBackgroundImageTintColor = OyuncuRengi(renk);
+            int yuz = ((renk % YuzSayisi) + YuzSayisi) % YuzSayisi;
+            v.Add(Resim("avatar-yuz-" + yuz, "avatar-yuz"));
+            return v;
+        }
+
+        /// <summary>Uygulamanın logosu: dönen ışık huzmeleri, önde zıplayarak gelen yazı (i'nin noktası alev).</summary>
+        public static VisualElement Logo(string sinif = "logo-kap")
+        {
+            var kap = Kutu(sinif);
+            kap.pickingMode = PickingMode.Ignore;
+            var isin = Resim("isinlar", "logo-isinlar");
+            var yazi = Resim("logo", "logo-resim");
+            kap.Add(isin);
+            kap.Add(yazi);
+
+            // Huzmeler yavaşça döner; logo bir kez fırlar, sonra hafifçe süzülür.
+            float basla = Time.realtimeSinceStartup;
+            isin.schedule.Execute(() =>
+            {
+                float t = Time.realtimeSinceStartup - basla;
+                isin.style.rotate = new Rotate(new Angle(t * 9f % 360f, AngleUnit.Degree));
+            }).Every(33);
+            Firlat(yazi, 0.1f, 0.7f, 0.3f, () =>
+            {
+                float b = Time.realtimeSinceStartup;
+                yazi.schedule.Execute(() =>
+                {
+                    float t = Time.realtimeSinceStartup - b;
+                    yazi.style.translate = new Translate(0f, Mathf.Sin(t * 1.8f) * 10f);
+                    yazi.style.rotate = new Rotate(new Angle(Mathf.Sin(t * 0.9f) * 1.2f, AngleUnit.Degree));
+                }).Every(33);
+            });
+            return kap;
+        }
+
         public static VisualElement RenkNoktasi(int renk, string sinif = "renk-noktasi")
         {
-            var v = Kutu(sinif);
-            v.style.backgroundColor = OyuncuRengi(renk);
-            v.pickingMode = PickingMode.Ignore;
+            var v = Avatar(renk, sinif);
             if (sinif != "perde-renk") return v;
 
             // Perdedeki büyük renk: "telefon sende" diye atar, arkasında kendi renginde bir hale.
@@ -224,6 +290,141 @@ namespace TheLighter.Istemci
             etiket.EnableInClassList("sure-az", az);
             // Süre azken saniyede iki kez büyüyüp küçülür.
             etiket.EnableInClassList("sure-nabiz", az && kalanMs > 0 && (Environment.TickCount / 250) % 2 == 0);
+        }
+
+        // ---------- Ara geçişler (kodla; USS geçişinin yetmediği yerde) ----------
+        // Öğenin kendi stiline (inline) yazar, bitince stili geri bırakır: USS'teki hâl (seçili, basılı...) yine geçerli olur.
+
+        /// <summary>Hafifçe hedefi aşıp geri oturur (zıplama hissi).</summary>
+        public static float CikisGeri(float t)
+        {
+            const float c1 = 1.70158f;
+            const float c3 = c1 + 1f;
+            float u = t - 1f;
+            return 1f + c3 * u * u * u + c1 * u * u;
+        }
+
+        public static float CikisKubik(float t)
+        {
+            float u = 1f - t;
+            return 1f - u * u * u;
+        }
+
+        /// <summary>Lastik gibi sallanarak oturur.</summary>
+        public static float CikisElastik(float t)
+        {
+            if (t <= 0f) return 0f;
+            if (t >= 1f) return 1f;
+            const float c4 = 2f * Mathf.PI / 3f;
+            return Mathf.Pow(2f, -10f * t) * Mathf.Sin((t * 10f - 0.75f) * c4) + 1f;
+        }
+
+        /// <summary>
+        /// <paramref name="sureSn"/> boyunca her karede <paramref name="uygula"/>(eğri(t)) çağrılır (t: 0→1).
+        /// Gecikme sırasında başlangıç hâli görünür. Öğe ekrandan kalkınca kendiliğinden durur.
+        /// </summary>
+        public static void Tween(VisualElement e, float sureSn, Func<float, float> egri, Action<float> uygula,
+            float gecikmeSn = 0f, Action bitti = null)
+        {
+            float basla = Time.realtimeSinceStartup + gecikmeSn;
+            float sure = Mathf.Max(0.01f, sureSn);
+            bool bitmis = false;
+            uygula(egri(0f));
+            e.schedule.Execute(() =>
+            {
+                if (bitmis) return;
+                float t = (Time.realtimeSinceStartup - basla) / sure;
+                if (t < 0f) return;
+                if (t >= 1f)
+                {
+                    t = 1f;
+                    bitmis = true;
+                }
+                uygula(egri(t));
+                if (bitmis && bitti != null) bitti();
+            }).Every(16).Until(() => bitmis);
+        }
+
+        /// <summary>Küçükten büyüyüp hedefi aşarak gelir (logo, kart, avatar).</summary>
+        public static void Firlat(VisualElement e, float gecikmeSn = 0f, float sureSn = 0.45f, float baslangic = 0.4f,
+            Action bitti = null)
+        {
+            // Sıralı girişe ayrıca katılmasın (iki animasyon aynı saydamlığa yazmasın).
+            e.AddToClassList("kendi-animasyonu");
+            Tween(e, sureSn, CikisGeri, t =>
+            {
+                float s = Mathf.LerpUnclamped(baslangic, 1f, t);
+                e.style.scale = new Scale(new Vector3(s, s, 1f));
+                e.style.opacity = Mathf.Clamp01(t * 2f);
+            }, gecikmeSn, () =>
+            {
+                e.style.scale = StyleKeyword.Null;
+                e.style.opacity = StyleKeyword.Null;
+                if (bitti != null) bitti();
+            });
+        }
+
+        /// <summary>Bir an şişip geri döner (puan, kazanan, seçim).</summary>
+        public static void Zipla(VisualElement e, float guc = 0.18f, float sureSn = 0.35f, float gecikmeSn = 0f)
+        {
+            Tween(e, sureSn, t => t, t =>
+            {
+                float s = 1f + guc * Mathf.Sin(t * Mathf.PI);
+                e.style.scale = new Scale(new Vector3(s, s, 1f));
+            }, gecikmeSn, () => e.style.scale = StyleKeyword.Null);
+        }
+
+        /// <summary>Sarsıntı: ifşa anı, tetik, güme. Giderek söner.</summary>
+        public static void Sars(VisualElement e, float guc = 16f, float sureSn = 0.45f, float gecikmeSn = 0f)
+        {
+            var r = new System.Random();
+            e.AddToClassList("kendi-animasyonu");
+            Tween(e, sureSn, t => t, t =>
+            {
+                float k = (1f - t) * guc;
+                e.style.translate = new Translate((float)(r.NextDouble() * 2 - 1) * k, (float)(r.NextDouble() * 2 - 1) * k * 0.6f);
+            }, gecikmeSn, () => e.style.translate = StyleKeyword.Null);
+        }
+
+        /// <summary>Kendi animasyonu olan ya da görünmeyen öğeler sıralı girişe katılmaz.</summary>
+        static bool SiradaDegil(VisualElement e)
+        {
+            return e.ClassListContains("gizli") || e.ClassListContains("esnek") || e.ClassListContains("menu-perde")
+                || e.ClassListContains("ifsa-karti") || e.ClassListContains("gume-karti") || e.ClassListContains("bildirim")
+                || e.ClassListContains("kivilcimlar") || e.ClassListContains("ters") || e.ClassListContains("kendi-animasyonu");
+        }
+
+        /// <summary>
+        /// Kabın çocukları sırayla, biraz aşağıdan süzülerek gelir (ekranlar, listeler, oyun sonu kartları).
+        /// ScrollView verilirse içindekiler.
+        /// </summary>
+        public static void SiraylaBelir(VisualElement kap, float aralikSn = 0.055f, float ilkGecikmeSn = 0.04f, int enFazla = 12)
+        {
+            int i = 0;
+            foreach (var cocuk in kap.Children())
+            {
+                if (SiradaDegil(cocuk)) continue;
+                var oge = cocuk;
+                float gecikme = ilkGecikmeSn + Mathf.Min(i, enFazla) * aralikSn;
+                i++;
+                Tween(oge, 0.42f, CikisKubik, t =>
+                {
+                    oge.style.opacity = Mathf.Clamp01(t * 1.5f);
+                    oge.style.translate = new Translate(0f, (1f - t) * 56f);
+                }, gecikme, () =>
+                {
+                    oge.style.opacity = StyleKeyword.Null;
+                    oge.style.translate = StyleKeyword.Null;
+                });
+            }
+        }
+
+        /// <summary>Ana düğme nefes alır gibi büyüyüp küçülür (USS ".nefes"); basınca yine içeri göçer.</summary>
+        public static T Nefes<T>(T e) where T : VisualElement
+        {
+            e.AddToClassList("nefes-al");
+            Nabiz(e, "nefes", 900);
+            return e;
         }
     }
 }

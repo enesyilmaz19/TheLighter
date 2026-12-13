@@ -20,20 +20,21 @@ namespace TheLighter.Istemci
             Kok = Kutu("ekran", "ana-menu");
 
             Kok.Add(Esnek());
-            Kok.Add(Alev());
-            Kok.Add(Yazi(Metin.Al("menu.baslik"), "logo"));
+            // Logo görsel (Kaynak~/uret.py); adı metinden de okunsun diye logonun altında alt başlık şeridi.
+            Kok.Add(Logo());
             Kok.Add(Yazi(Metin.Al("menu.alt_baslik"), "logo-alt"));
             Kok.Add(Esnek());
 
-            Kok.Add(Buton(Metin.Al("menu.elden_ele"), uygulama.Kurulum, "buton-birincil", "buton-buyuk"));
+            Kok.Add(Nefes(IkonluButon("telefon", Metin.Al("menu.elden_ele"), uygulama.Kurulum, "buton-birincil", "buton-buyuk")));
+            Kok.Add(IkonluButon("dunya", Metin.Al("menu.online"), () => uygulama.OnlineMenu(null), "buton-mor"));
 
-            Kok.Add(Buton(Metin.Al("menu.online"), () => uygulama.OnlineMenu(null), "buton-ikincil"));
-
-            Kok.Add(Buton(Metin.Al("menu.nasil_oynanir"), NasilAcKapa, "buton-ikincil"));
-
+            // İkincil işler yan yana, küçük: menü kalabalık görünmesin.
             ayarlar = new AyarlarPaneli(uygulama);
-            Kok.Add(Buton(Metin.Al("menu.ayarlar"), ayarlar.Ac, "buton-ikincil"));
-            Kok.Add(Buton(Metin.Al("menu.cikis"), uygulama.OyundanCik, "buton-ikincil"));
+            var alt = Kutu("satir", "menu-alt-satir");
+            alt.Add(IkonluButon("soru", Metin.Al("menu.nasil_oynanir"), NasilAcKapa, "buton-ikincil", "menu-alt-dugme"));
+            alt.Add(IkonluButon("ayar", Metin.Al("menu.ayarlar"), ayarlar.Ac, "buton-ikincil", "menu-alt-dugme"));
+            Kok.Add(alt);
+            Kok.Add(IkonluButon("cikis", Metin.Al("menu.cikis"), uygulama.OyundanCik, "buton-ikincil", "buton-sade"));
 
             nasil = Kutu("menu-perde", "gizli");
             var kutu = Kutu("menu-kutu");

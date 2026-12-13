@@ -26,13 +26,12 @@ namespace TheLighter.Istemci
             var ust = Kutu("satir");
             ust.Add(Esnek());
             ayarlar = new AyarlarPaneli(uygulama);
-            ust.Add(Buton(Metin.Al("menu.ayarlar"), ayarlar.Ac, "buton-kucuk"));
+            ust.Add(IkonluButon("ayar", Metin.Al("menu.ayarlar"), ayarlar.Ac, "buton-kucuk"));
             Kok.Add(ust);
 
             var kaydirma = new ScrollView(ScrollViewMode.Vertical);
             kaydirma.AddToClassList("kaydirma");
-            kaydirma.Add(Alev("logo-alev-kucuk"));
-            kaydirma.Add(Yazi(Metin.Al("menu.baslik"), "logo"));
+            kaydirma.Add(Logo("logo-kap-kucuk"));
             kaydirma.Add(Yazi(Metin.Al("sartlar.baslik"), "baslik", "orta"));
             kaydirma.Add(Yazi(Metin.Al("sartlar.metin"), "aciklama"));
             kaydirma.Add(Yazi(Metin.Al("sartlar.devam"), "aciklama"));
@@ -40,7 +39,7 @@ namespace TheLighter.Istemci
             Kok.Add(kaydirma);
 
             Kok.Add(Esnek());
-            Kok.Add(Buton(Metin.Al("sartlar.kabul"), uygulama.SartlariKabulEt, "buton-birincil", "buton-buyuk"));
+            Kok.Add(Nefes(IkonluButon("tamam", Metin.Al("sartlar.kabul"), uygulama.SartlariKabulEt, "buton-birincil", "buton-buyuk")));
 
             Kok.Add(ayarlar.Kok);
             Kok.Add(onay.Kok);

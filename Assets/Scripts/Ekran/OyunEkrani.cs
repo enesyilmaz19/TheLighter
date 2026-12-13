@@ -405,6 +405,9 @@ namespace TheLighter.Istemci
                 parcalar.Add(Metin.Al(g.Oyun == OyunTuru.RusRuleti ? "rus.isi_etiket" : "isi.etiket", Tekrar.IsiYazisi(g.Isi.Value)));
             if (g.Final) parcalar.Add(Metin.Al("rus.final_etiket"));
             durumYazisi.text = string.Join("  ·  ", parcalar);
+            // Üst çubuktaki haplar boşken gizli (Stil.uss ".bos").
+            turYazisi.EnableInClassList("bos", string.IsNullOrEmpty(turYazisi.text));
+            durumYazisi.EnableInClassList("bos", string.IsNullOrEmpty(durumYazisi.text));
         }
 
         IOyunParcasi ParcaKur(EkranDurumu e)

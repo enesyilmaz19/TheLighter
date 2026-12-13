@@ -475,10 +475,18 @@
     color: var(--yazi);
     font-size: 36px;
     -unity-font-style: bold;
+}
+
+.kok .ust-cubuk > .ust-cubuk-yazi {
     background-color: rgba(9, 4, 24, 0.45);
     border-radius: 40px;
     padding: 10px 28px;
     margin-right: 12px;
+}
+
+/* Boşken (tur başlamadan, kaos yokken) hap görünmesin. */
+.kok .ust-cubuk > .ust-cubuk-yazi.bos {
+    display: none;
 }
 
 .ust-cubuk .unity-button.buton-kucuk {

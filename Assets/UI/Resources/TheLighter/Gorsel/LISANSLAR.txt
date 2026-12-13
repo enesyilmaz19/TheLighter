@@ -1,0 +1,13 @@
+TheLighter arayüz görselleri ve fontu: lisanslar
+
+Font: Baloo 2 (Baloo2-ExtraBold.ttf, Baloo2-SemiBold.ttf)
+  Copyright 2019 The Baloo 2 Project Authors (https://github.com/EkType/Baloo2)
+  SIL Open Font License 1.1 (metni: Resources/TheLighter/Yazi/OFL.txt).
+  Değişken fonttan iki ağırlık çıkarıldı, Latin + Türkçe harflere indirildi, satır aralığı daraltıldı.
+
+İkonlar: Material Symbols Rounded (ikon-*.png)
+  Copyright Google LLC. Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0;
+  metni: Assets/UI/Kaynak~/ikon/LICENSE-Apache-2.0.txt). SVG'lerden beyaz PNG'ye çevrildi.
+
+Geri kalanlar (logo, avatarlar, zarlar, taş-kağıt-makas, arka planlar, düğme degradeleri, ışıklar):
+  Bu proje için Assets/UI/Kaynak~/uret.py ile çizildi.

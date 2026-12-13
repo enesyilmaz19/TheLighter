@@ -27,8 +27,13 @@ namespace TheLighter.Istemci
             return Metin.Al(t.Elendi ? "rus.elendi" : "rus.bam", kim);
         }
 
-        public static Label TetikDuyurusu(IOyunAkisi akis, TetikSonucu t) =>
-            Yazi(TetikMetni(akis, t), "banner", t.Patladi ? "tetik-bam" : "tetik-tik");
+        public static Label TetikDuyurusu(IOyunAkisi akis, TetikSonucu t)
+        {
+            var l = Yazi(TetikMetni(akis, t), "banner", t.Patladi ? "tetik-bam" : "tetik-tik");
+            // BAM: şerit sarsılır.
+            if (t.Patladi) Sars(l, 20f, 0.55f, 0.25f);
+            return l;
+        }
 
         /// <summary>Herkesin canı: renk, isim, can (ya da elendi), devret hakkı. Elenenler soluk.</summary>
         public static VisualElement CanListesi(IOyunAkisi akis, Gorunum g)
@@ -36,11 +41,21 @@ namespace TheLighter.Istemci
             var kutu = Kutu("cipler", "can-listesi");
             foreach (var o in g.Oyuncular)
             {
-                var cip = Kutu("cip", "cip-salt");
+                var cip = Kutu("cip", "cip-salt", "can-cipi");
                 cip.Add(RenkNoktasi(akis.Sira(o.Id)));
-                string yazi = akis.Isim(o.Id) + " · " + CanEtiketi(g, o);
-                if (!o.Elendi && o.DevretmeHakki) yazi += " · " + Metin.Al("rus.devret_etiket");
-                cip.Add(Yazi(yazi, "cip-yazi"));
+                cip.Add(Yazi(akis.Isim(o.Id), "cip-yazi"));
+                // Canlar kalp kalp (5'ten fazlaysa tek kalp + sayı); elenen kurukafa.
+                var canlar = Kutu("satir", "canlar");
+                if (o.Elendi) canlar.Add(Ikon("kurukafa", "can-ikon", "can-elendi"));
+                else if (o.Can <= 5)
+                    for (int i = 0; i < o.Can; i++) canlar.Add(Ikon("kalp", "can-ikon"));
+                else
+                {
+                    canlar.Add(Ikon("kalp", "can-ikon"));
+                    canlar.Add(Yazi(o.Can.ToString(), "can-sayi"));
+                }
+                cip.Add(canlar);
+                if (!o.Elendi && o.DevretmeHakki) cip.Add(Yazi(Metin.Al("rus.devret_etiket"), "lobi-rozet", "can-devret"));
                 cip.EnableInClassList("soluk", o.Elendi || o.Cikti);
                 kutu.Add(cip);
             }

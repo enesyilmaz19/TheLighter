@@ -31,7 +31,7 @@ Elden ele modda tek telefon elden ele dolaşır. Ekranda ""Telefonu Ayşe'ye ver
 In pass and play, one phone goes around the group. When the screen says ""Give the phone to Ayşe"", hand it over and don't let anyone else look."
 kurulum.baslik,Oyuncular,Players
 kurulum.aciklama,{0}–{1} kişi. Sıra rastgele birinden başlar.,{0}–{1} players. A random player goes first.
-kurulum.ekle,+ Oyuncu ekle,+ Add player
+kurulum.ekle,Oyuncu ekle,Add player
 kurulum.sil,Sil,Remove
 kurulum.mini_oyun,Mini oyun,Mini game
 kurulum.tur,Kaç tur?,How many rounds?
@@ -96,6 +96,7 @@ mini.zar_at,Zar at,Roll
 mini.zar_attin,Attın. {0} bekleniyor...,Rolled. Waiting for {0}...
 mini.bekle,Sonuç açılıyor...,Revealing the result...
 mini.beraberlik,{0}. beraberlik ({1}). Bir el daha!,Tie #{0} ({1}). One more round!
+el.vs,VS,VS
 el.ikili,{0}: {1}   ·   {2}: {3},{0}: {1}   ·   {2}: {3}
 el.tekcift,"{0} ""{1}"" dedi   ·   {2} + {3} = {4} ({5})","{0} called ""{1}""   ·   {2} + {3} = {4} ({5})"
 el.oynamadi,oynamadı,didn't play
@@ -131,7 +132,9 @@ el.ms,{0} ms,{0} ms
 el.zarla_karar,"3. beraberlik, zarla karar: {0} {1}   ·   {2} {3}","3rd tie, dice decide: {0} {1}   ·   {2} {3}"
 son.tur,{0}. turda bitti.,Ended in round {0}.
 son.sayaclar,Kim ne yaptı?,Who did what?
-son.sayac,{0}: {1} kez gösterildi · {2} ifşa · {3} saklama,{0}: named {1} times · {2} revealed · {3} kept
+son.sayac_goz,gösterildi,named
+son.sayac_ates,ifşa ettirdi,revealed
+son.sayac_kilit,sakladı,kept
 hata.Tamam,,
 hata.SiraSendeDegil,Sıra sende değil.,It's not your turn.
 hata.Secilemez,Bu kişi seçilemez.,You can't choose this person.

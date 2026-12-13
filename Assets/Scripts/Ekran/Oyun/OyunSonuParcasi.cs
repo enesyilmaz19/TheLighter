@@ -38,6 +38,9 @@ namespace TheLighter.Istemci
             var g = e.Gorunum;
 
             Kok = Kutu("parca", "oyun-sonu");
+            var kupa = Ikon("kupa", "son-kupa");
+            Kok.Add(kupa);
+            Firlat(kupa, 0.15f, 0.7f, 0.2f);
             Kok.Add(Yazi(Metin.Al("son.baslik"), "logo"));
             Kok.Add(Yazi(Metin.Al("son.tur", g.Tur), "aciklama", "orta"));
 
@@ -63,7 +66,11 @@ namespace TheLighter.Istemci
             // Unvanlar: en uç 3 (kural motoru seçer).
             kaydirma.Add(Yazi(Metin.Al("son.unvanlar"), "alt-baslik"));
             if (ozet == null || ozet.Unvanlar.Count == 0) kaydirma.Add(Yazi(Metin.Al("son.unvan_yok"), "aciklama"));
-            else foreach (var u in ozet.Unvanlar) kaydirma.Add(UnvanKarti(akis, u));
+            else
+            {
+                int sira = 0;
+                foreach (var u in ozet.Unvanlar) kaydirma.Add(UnvanKarti(akis, u, sira++));
+            }
 
             // Gizli görevler oyun bitince herkese açılır.
             if (ozet != null && ozet.Gorevler.Count > 0)
@@ -96,20 +103,18 @@ namespace TheLighter.Istemci
                 }
             }
 
+            // Kim ne yaptı: yazı tablosu yerine her oyuncuya bir kart (avatar + üç sayaç, ikonlu). Üstte ikonların anlamı.
             kaydirma.Add(Yazi(Metin.Al("son.sayaclar"), "alt-baslik"));
+            kaydirma.Add(SayacAciklamasi());
             foreach (var o in g.Oyuncular)
-            {
-                var satir = Kutu("satir", "son-satir");
-                satir.Add(RenkNoktasi(akis.Sira(o.Id)));
-                satir.Add(Yazi(Metin.Al("son.sayac", o.Isim, o.Gosterilme, o.IfsaEttirme, o.Saklama), "aciklama"));
-                kaydirma.Add(satir);
-            }
+                kaydirma.Add(SayacKarti(akis.Sira(o.Id), o.Isim, o.Gosterilme, o.IfsaEttirme, o.Saklama));
             Kok.Add(kaydirma);
+            SiraylaBelir(kaydirma, 0.07f, 0.35f);
 
             Kok.Add(Buton(Metin.Al("son.paylas"), KartiAc, "buton-ikincil"));
             if (!akis.Online)
             {
-                Kok.Add(Buton(Metin.Al("son.tekrar"), () => uygulama.TekrarOyna(), "buton-birincil", "buton-buyuk"));
+                Kok.Add(Nefes(Buton(Metin.Al("son.tekrar"), () => uygulama.TekrarOyna(), "buton-birincil", "buton-buyuk")));
                 Kok.Add(Buton(Metin.Al("oyun.ana_menu"), uygulama.AnaMenu, "buton-ikincil"));
             }
             else
@@ -128,16 +133,56 @@ namespace TheLighter.Istemci
 
         public void Guncelle(EkranDurumu e) { }
 
-        static VisualElement UnvanKarti(IOyunAkisi akis, Unvan u)
+        /// <summary>Unvan: solda rozet (1. kupa, 2. madalya, 3. yıldız), ortada unvan ve nedeni, sağda kimin.</summary>
+        static VisualElement UnvanKarti(IOyunAkisi akis, Unvan u, int sira)
         {
-            var kart = Kutu("unvan-karti");
-            kart.Add(Yazi(Metin.Al("unvan.ad." + u.Tur), "unvan-ad"));
-            var kim = Kutu("satir");
-            kim.Add(RenkNoktasi(akis.Sira(u.Kim)));
+            var kart = Kutu("unvan-karti", "unvan-" + System.Math.Min(sira, 2));
+            var rozet = Kutu("unvan-rozet");
+            rozet.Add(Ikon(sira == 0 ? "kupa" : sira == 1 ? "madalya" : "yildiz", "unvan-ikon"));
+            kart.Add(rozet);
+            var orta = Kutu("unvan-orta");
+            orta.Add(Yazi(Metin.Al("unvan.ad." + u.Tur), "unvan-ad"));
+            orta.Add(Yazi(Metin.Al("unvan.aciklama." + u.Tur, u.Deger), "unvan-neden"));
+            kart.Add(orta);
+            var kim = Kutu("unvan-kisi");
+            kim.Add(RenkNoktasi(akis.Sira(u.Kim), "unvan-avatar"));
             kim.Add(Yazi(akis.Isim(u.Kim), "unvan-kim"));
             kart.Add(kim);
-            kart.Add(Yazi(Metin.Al("unvan.aciklama." + u.Tur, u.Deger), "ipucu"));
             return kart;
+        }
+
+        /// <summary>Sayaç ikonlarının anlamı: göz = gösterildi, alev = ifşa ettirdi, kilit = sakladı.</summary>
+        static VisualElement SayacAciklamasi()
+        {
+            var satir = Kutu("satir", "sayac-aciklama");
+            satir.Add(Ikon("goz", "sayac-ikon", "sayac-goz"));
+            satir.Add(Yazi(Metin.Al("son.sayac_goz"), "sayac-anlam"));
+            satir.Add(Ikon("ates", "sayac-ikon", "sayac-ates"));
+            satir.Add(Yazi(Metin.Al("son.sayac_ates"), "sayac-anlam"));
+            satir.Add(Ikon("kilit", "sayac-ikon", "sayac-kilit"));
+            satir.Add(Yazi(Metin.Al("son.sayac_kilit"), "sayac-anlam"));
+            return satir;
+        }
+
+        static VisualElement SayacKarti(int renk, string isim, int gosterilme, int ifsa, int saklama)
+        {
+            var kart = Kutu("sayac-karti");
+            kart.Add(RenkNoktasi(renk, "sayac-avatar"));
+            kart.Add(Yazi(isim, "sayac-isim"));
+            kart.Add(Esnek());
+            kart.Add(Sayac("goz", gosterilme, "sayac-goz"));
+            kart.Add(Sayac("ates", ifsa, "sayac-ates"));
+            kart.Add(Sayac("kilit", saklama, "sayac-kilit"));
+            return kart;
+        }
+
+        static VisualElement Sayac(string ikon, int deger, string sinif)
+        {
+            var hap = Kutu("sayac", sinif);
+            hap.EnableInClassList("sayac-sifir", deger == 0);
+            hap.Add(Ikon(ikon, "sayac-ikon"));
+            hap.Add(Yazi(deger.ToString(), "sayac-deger"));
+            return hap;
         }
 
         // ---------- Grup kaydı ----------
@@ -258,13 +303,16 @@ namespace TheLighter.Istemci
         VisualElement PaylasimKarti()
         {
             var kart = Kutu("paylasim-karti");
-            kart.Add(Yazi(Metin.Al("menu.baslik"), "logo"));
+            kart.Add(Resim("logo", "kart-logo"));
             string baslik = grup != null && !string.IsNullOrEmpty(grup.Kayit.Ad) ? grup.Kayit.Ad : "";
             if (baslik.Length > 0) kart.Add(Yazi(baslik, "kart-grup"));
             kart.Add(Yazi(DateTime.Now.ToString("dd.MM.yyyy", CultureInfo.InvariantCulture), "ipucu", "orta"));
 
             if (ozet != null && ozet.Unvanlar.Count > 0)
-                foreach (var u in ozet.Unvanlar) kart.Add(UnvanKarti(akis, u));
+            {
+                int sira = 0;
+                foreach (var u in ozet.Unvanlar) kart.Add(UnvanKarti(akis, u, sira++));
+            }
             else kart.Add(Yazi(Metin.Al("son.unvan_yok"), "aciklama", "orta"));
 
             if (ozet != null && ozet.Gorevler.Count > 0)

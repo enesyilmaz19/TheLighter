@@ -134,7 +134,7 @@ namespace TheLighter.Istemci
             kaydirma.Add(kisiAciklama);
             liste = Kutu("isim-listesi");
             kaydirma.Add(liste);
-            ekle = Buton(Metin.Al("kurulum.ekle"), () => { SatirEkle(""); Durum(); }, "buton-ikincil");
+            ekle = IkonluButon("kisi-ekle", Metin.Al("kurulum.ekle"), () => { SatirEkle(""); Durum(); }, "buton-ikincil");
             kaydirma.Add(ekle);
             // Takım Düellosu: isimlerin hemen altında takımlar.
             takimParcasi = new TakimDagitmaParcasi();
@@ -236,7 +236,8 @@ namespace TheLighter.Istemci
             if (kutular.Count >= EnFazla) return;
 
             var satir = Kutu("isim-satiri");
-            var no = Yazi("", "isim-no");
+            // Sıra numarası yerine oyunda alacağı avatar (renk ve yüz sırayla gider; Durum() günceller).
+            var no = Kutu("isim-no");
             var kutu = new TextField { maxLength = IsimUzunlugu, value = isim ?? "" };
             kutu.AddToClassList("isim-kutusu");
             kutu.RegisterValueChangedCallback(_ => Durum());
@@ -280,7 +281,15 @@ namespace TheLighter.Istemci
         {
             for (int i = 0; i < satirlar.Count; i++)
             {
-                satirlar[i].Q<Label>(className: "isim-no").text = (i + 1) + ".";
+                var yer = satirlar[i].Q(className: "isim-no");
+                if (!(yer.userData is int renk) || renk != i)
+                {
+                    yer.userData = i;
+                    yer.Clear();
+                    var avatar = RenkNoktasi(i, "isim-avatar");
+                    yer.Add(avatar);
+                    Zipla(avatar, 0.15f, 0.3f);
+                }
                 silButonlari[i].SetEnabled(kutular.Count > EnAz);
             }
             ekle.SetEnabled(kutular.Count < EnFazla);

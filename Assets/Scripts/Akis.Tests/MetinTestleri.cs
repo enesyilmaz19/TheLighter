@@ -145,6 +145,16 @@ namespace TheLighter.Tests
                 Assert.IsTrue(t.Var(k), "Eksik: " + k);
         }
 
+        /// <summary>Görünüş yenilemesi: oyun sonu sayaç kartları, mini oyun karşılaşma kartı.</summary>
+        [Test]
+        public void MetinTablosunda_GorunumAnahtarlariVar()
+        {
+            string yol = Path.Combine("Assets", "UI", "Resources", "TheLighter", "Metinler.csv");
+            var t = MetinTablosu.CsvOku(File.ReadAllText(yol));
+            foreach (var k in new[] { "son.sayac_goz", "son.sayac_ates", "son.sayac_kilit", "el.vs" })
+                Assert.IsTrue(t.Var(k), "Eksik: " + k);
+        }
+
         [Test]
         public void MetinTablosu_HerMetninIngilizcesiVar()
         {

@@ -107,7 +107,7 @@ namespace TheLighter.Istemci
                     bool attim = bMi ? g.BHamleYapti : g.CHamleYapti;
                     if (attim) return Yazi(Metin.Al("mini.zar_attin", rakip), "yari-durum");
                     var zar = Kutu("secimler");
-                    zar.Add(Buton(Metin.Al("mini.zar_at"), () => Oyna(Hamle.ZarAt()), "secim"));
+                    zar.Add(ResimliSecim(Metin.Al("mini.zar_at"), "zar-5", () => Oyna(Hamle.ZarAt())));
                     return zar;
 
                 default:
@@ -124,7 +124,7 @@ namespace TheLighter.Istemci
             if (g.MiniOyun == MiniOyunTuru.Zar)
             {
                 var zar = Kutu("secimler");
-                zar.Add(Buton(Metin.Al("mini.zar_at"), () => Oyna(Hamle.ZarAt()), "secim"));
+                zar.Add(ResimliSecim(Metin.Al("mini.zar_at"), "zar-5", () => Oyna(Hamle.ZarAt())));
                 return zar;
             }
             return GizliSecim(g.MiniOyun, bMi);
@@ -151,7 +151,7 @@ namespace TheLighter.Istemci
                 }
 
                 kap.Add(Yazi(Metin.Al("mini.sayi_sec"), "yari-durum"));
-                var sayilar = new List<KeyValuePair<string, Action>>();
+                var sayilar = new List<SecimOgesi>();
                 for (int i = 1; i <= 5; i++)
                 {
                     int n = i;
@@ -162,11 +162,11 @@ namespace TheLighter.Istemci
             }
 
             kap.Add(Yazi(Metin.Al("mini.sec"), "yari-durum"));
-            kap.Add(Secimler(new List<KeyValuePair<string, Action>>
+            kap.Add(Secimler(new List<SecimOgesi>
             {
-                Secenek(Metin.Al("mini.tas"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Tas))),
-                Secenek(Metin.Al("mini.kagit"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Kagit))),
-                Secenek(Metin.Al("mini.makas"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Makas))),
+                Secenek(Metin.Al("mini.tas"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Tas)), "tas"),
+                Secenek(Metin.Al("mini.kagit"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Kagit)), "kagit"),
+                Secenek(Metin.Al("mini.makas"), () => Oyna(Hamle.TasKagitMakas(TkmSecim.Makas)), "makas"),
             }, true));
             return kap;
         }
@@ -189,9 +189,25 @@ namespace TheLighter.Istemci
             Oyna(Hamle.TekCift(sayi, bMi && tekDiyor.Value));
         }
 
-        static KeyValuePair<string, Action> Secenek(string yazi, Action tik) => new KeyValuePair<string, Action>(yazi, tik);
+        /// <summary>Bir seçim düğmesi: yazısı, işi ve (varsa) üstündeki resim (taş, kağıt, makas).</summary>
+        sealed class SecimOgesi
+        {
+            public string Yazi;
+            public Action Tik;
+            public string Resim;
+        }
 
-        static VisualElement Secimler(List<KeyValuePair<string, Action>> secenekler, bool karistir)
+        static SecimOgesi Secenek(string yazi, Action tik, string resim = null) => new SecimOgesi { Yazi = yazi, Tik = tik, Resim = resim };
+
+        /// <summary>Üstünde resim, altında yazı olan seçim düğmesi (taş-kağıt-makas, zar at).</summary>
+        public static Button ResimliSecim(string yazi, string resim, Action tik)
+        {
+            var b = Buton(yazi, tik, "secim", "resimli");
+            b.Add(Resim(resim, "secim-resim"));
+            return b;
+        }
+
+        static VisualElement Secimler(List<SecimOgesi> secenekler, bool karistir)
         {
             if (karistir)
             {
@@ -205,7 +221,8 @@ namespace TheLighter.Istemci
             }
 
             var satir = Kutu("secimler");
-            foreach (var s in secenekler) satir.Add(Buton(s.Key, s.Value, "secim"));
+            foreach (var s in secenekler)
+                satir.Add(s.Resim != null ? ResimliSecim(s.Yazi, s.Resim, s.Tik) : Buton(s.Yazi, s.Tik, "secim"));
             return satir;
         }
 

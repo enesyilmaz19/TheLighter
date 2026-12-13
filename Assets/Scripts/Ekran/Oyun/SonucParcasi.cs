@@ -87,6 +87,13 @@ namespace TheLighter.Istemci
         static VisualElement ElKarti(IOyunAkisi akis, Gorunum g, MiniOyunSonucu s)
         {
             var kart = Kutu("el-karti");
+            // İki taraf karşı karşıya: avatar, attığı el (taş, kağıt, makas, zar, sayı), kazananın üstünde kupa.
+            // Kazananı kural motoru söyler (CKazandi); burada sadece gösterilir.
+            var vs = Kutu("el-vs");
+            vs.Add(ElTarafi(akis, g.B, s.BHamle, s.Tur, s.BZar, s.ZarlaKarar, !s.CKazandi));
+            vs.Add(Yazi(Metin.Al("el.vs"), "el-vs-yazi"));
+            vs.Add(ElTarafi(akis, g.C, s.CHamle, s.Tur, s.CZar, s.ZarlaKarar, s.CKazandi));
+            kart.Add(vs);
             kart.Add(Yazi(ElYazisi.AcilanEl(akis, g, s), "el-hamleler"));
             if (s.ZarlaKarar) kart.Add(Yazi(Metin.Al("el.zarla_karar", akis.Isim(g.B), s.BZar, akis.Isim(g.C), s.CZar), "ipucu"));
             if (s.SureDoldu) kart.Add(Yazi(Metin.Al("el.sure_doldu"), "ipucu"));
@@ -94,11 +101,57 @@ namespace TheLighter.Istemci
             return kart;
         }
 
+        static VisualElement ElTarafi(IOyunAkisi akis, OyuncuId? kim, Hamle? hamle, MiniOyunTuru tur, int zar, bool zarlaKarar,
+            bool kazandi)
+        {
+            var taraf = Kutu("el-taraf", kazandi ? "el-kazanan-taraf" : "el-kaybeden-taraf");
+            var ust = Kutu("el-ust");
+            if (kazandi)
+            {
+                var kupa = Ikon("kupa", "el-kupa");
+                ust.Add(kupa);
+                Firlat(kupa, 0.55f, 0.5f, 0.2f);
+            }
+            taraf.Add(ust);
+            if (kim.HasValue) taraf.Add(RenkNoktasi(akis.Sira(kim.Value), "el-avatar"));
+            var resim = HamleResmi(hamle, tur, zar, zarlaKarar);
+            if (resim != null)
+            {
+                taraf.Add(resim);
+                Firlat(resim, 0.25f, 0.5f, 0.2f);
+            }
+            return taraf;
+        }
+
+        /// <summary>Açılan elin resmi: zar (zarla karar verildiyse de), taş/kağıt/makas ya da tek-çiftte tutulan sayı.</summary>
+        static VisualElement HamleResmi(Hamle? hamle, MiniOyunTuru tur, int zar, bool zarlaKarar)
+        {
+            if (tur == MiniOyunTuru.Zar || zarlaKarar)
+                return zar >= 1 && zar <= 6 ? Resim("zar-" + zar, "el-hamle") : null;
+            if (!hamle.HasValue) return null;
+            var h = hamle.Value;
+            if (h.Tur == MiniOyunTuru.Tkm)
+                return Resim(h.Tkm == TkmSecim.Tas ? "tas" : h.Tkm == TkmSecim.Kagit ? "kagit" : "makas", "el-hamle");
+            if (h.Tur == MiniOyunTuru.TekCift)
+            {
+                var sayi = Kutu("el-hamle", "el-sayi");
+                sayi.Add(Yazi(h.Sayi.ToString(), "el-sayi-yazi"));
+                return sayi;
+            }
+            return null;
+        }
+
         static VisualElement IfsaKarti(IOyunAkisi akis, Gorunum g)
         {
             string soran = akis.Isim(g.A);
             string cevap = akis.Isim(g.C);
             var kart = Kutu("ifsa-karti");
+            // İfşa anı: kart patlar (Stil.uss), sonra sarsılır, konfeti yağar, alev ikonu fırlar.
+            var ikon = Ikon("ates", "ifsa-ikon");
+            kart.Add(ikon);
+            Firlat(ikon, 0.35f, 0.6f, 0.1f);
+            Sars(kart, 22f, 0.5f, 0.3f);
+            Konfeti.Patlat(90, 0.5f, 0.38f);
             kart.Add(Yazi(Metin.Al("sonuc.ifsa_baslik"), "ifsa-baslik"));
             kart.Add(Yazi(g.IfsaFisilti || g.IfsaSoru == null
                 ? Metin.Al("sonuc.ifsa_fisilti", soran)
@@ -110,6 +163,10 @@ namespace TheLighter.Istemci
         static VisualElement GumeKarti(IOyunAkisi akis, Gorunum g)
         {
             var kart = Kutu("gume-karti");
+            // Güme: soru kilitlenir, kimse görmez.
+            var ikon = Ikon("kilit", "gume-ikon");
+            kart.Add(ikon);
+            Firlat(ikon, 0.45f, 0.6f, 1.8f);
             kart.Add(Yazi(Metin.Al("sonuc.gume_baslik"), "gume-baslik"));
             // Bedel: herkes "Ayşe bedel ödedi" diye görür (Ana Plan 8.1). Soru yine gizli.
             if (g.BedelOdendi) kart.Add(Yazi(Metin.Al("sonuc.bedel", akis.Isim(g.B)), "aciklama", "orta"));
